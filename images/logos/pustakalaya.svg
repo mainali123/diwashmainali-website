@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -12 560 560" width="100%" height="100%">
+  <defs>
+    <mask id="spine-cutout">
+      <rect x="0" y="-12" width="560" height="560" fill="#ffffff" />
+      <polygon points="280,113 327,144 327,391 280,422 233,391 233,144" fill="#000000" />
+    </mask>
+    <linearGradient id="p-left-1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#050505" />
+      <stop offset="100%" stop-color="#1a1a1a" />
+    </linearGradient>
+    <linearGradient id="p-left-2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#d8d8d8" stop-opacity="0.9" />
+      <stop offset="45%" stop-color="#7a7a7a" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#2e2e2e" stop-opacity="0.92" />
+    </linearGradient>
+    <linearGradient id="p-left-3-top" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0a0a0a" />
+      <stop offset="100%" stop-color="#3a3a3a" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient id="p-left-3-front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f2f2f2" stop-opacity="0.96" />
+      <stop offset="55%" stop-color="#b8b8b8" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#5a5a5a" stop-opacity="0.9" />
+    </linearGradient>
+    <linearGradient id="p-left-3-bot" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e5e5e5" stop-opacity="0.92" />
+      <stop offset="100%" stop-color="#8c8c8c" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient id="p-right-1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#383838" />
+      <stop offset="100%" stop-color="#1f1f1f" />
+    </linearGradient>
+    <linearGradient id="p-right-2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#787878" stop-opacity="0.88" />
+      <stop offset="55%" stop-color="#a8a8a8" stop-opacity="0.88" />
+      <stop offset="100%" stop-color="#e4e4e4" stop-opacity="0.92" />
+    </linearGradient>
+    <linearGradient id="p-right-3-top" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8e8e8" stop-opacity="0.94" />
+      <stop offset="100%" stop-color="#a8a8a8" stop-opacity="0.85" />
+    </linearGradient>
+    <linearGradient id="p-right-3-front" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#404040" stop-opacity="0.95" />
+      <stop offset="55%" stop-color="#1c1c1c" stop-opacity="0.96" />
+      <stop offset="100%" stop-color="#050505" />
+    </linearGradient>
+    <linearGradient id="p-right-3-bot" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#222222" />
+      <stop offset="100%" stop-color="#000000" />
+    </linearGradient>
+  </defs>
+
+  <g mask="url(#spine-cutout)">
+    <polygon points="12,98 233,144 233,391 12,437" fill="url(#p-left-1)" />
+    <polygon points="65,55 280,113 280,422 65,480" fill="url(#p-left-2)" />
+    <polygon points="123,12 280,113 233,144 123,216" fill="url(#p-left-3-top)" />
+    <polygon points="123,216 233,144 233,391 123,463" fill="url(#p-left-3-front)" />
+    <polygon points="123,463 233,391 280,422 123,523" fill="url(#p-left-3-bot)" />
+
+    <polygon points="548,98 327,144 327,391 548,437" fill="url(#p-right-1)" />
+    <polygon points="495,55 280,113 280,422 495,480" fill="url(#p-right-2)" />
+    <polygon points="437,12 280,113 327,144 437,73" fill="url(#p-right-3-top)" />
+    <polygon points="327,144 437,73 437,320 327,391" fill="url(#p-right-3-front)" />
+    <polygon points="327,391 437,320 437,523 280,422" fill="url(#p-right-3-bot)" opacity="0.88" />
+  </g>
+</svg>

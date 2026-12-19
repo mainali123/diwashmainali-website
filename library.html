@@ -1,0 +1,1868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Catalogue · Diwash Mainali</title>
+  <meta name="description" content="Curated index of 115+ scholarly search engines, preprint archives, open-access resources, textbooks, developer curricula, STEM tools, and AI research assistants.">
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+  <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+  <link rel="apple-touch-icon" href="images/avatar.png">
+  <link rel="stylesheet" href="css/library.css">
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('theme');
+        if (savedTheme) {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <a class="back-link" href="./">
+          <svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg>
+          <span>Back to Home</span>
+        </a>
+
+        <div class="header-controls">
+          <div class="brand-badge">
+            <img class="brand-avatar" src="images/avatar.png" alt="Diwash Mainali" width="28" height="28">
+            <span>Diwash Mainali</span>
+          </div>
+
+          <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme" title="Toggle theme">
+            <svg class="icon-sun" viewBox="0 0 24 24">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2"></path>
+              <path d="M12 20v2"></path>
+              <path d="m4.93 4.93 1.41 1.41"></path>
+              <path d="m17.66 17.66 1.41 1.41"></path>
+              <path d="M2 12h2"></path>
+              <path d="M20 12h2"></path>
+              <path d="m6.34 17.66-1.41 1.41"></path>
+              <path d="m19.07 4.93-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24">
+              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="title-area">
+        <h1>
+          <span>Library Catalogue</span>
+        </h1>
+        <p>Curated index of 116 scholarly search engines, preprint archives, legal open-access escape routes, textbooks, developer curricula, STEM tools, and AI assistants.</p>
+      </div>
+    </header>
+
+    <div class="toolbar">
+      <!-- Real-time Search Bar -->
+      <div class="search-wrapper">
+        <span class="search-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        </span>
+        <input type="text" id="search-input" class="search-input" placeholder="Search 116 resources by name, topic, keyword, or domain (Press '/' to focus)..." autocomplete="off">
+      </div>
+
+      <!-- Category Filter Pills -->
+      <div class="category-pills">
+        <button class="cat-pill active" data-filter="all">All Resources <span class="pill-badge">116</span></button>
+        <button class="cat-pill" data-filter="scholarly">Scholarly Search <span class="pill-badge">18</span></button>
+        <button class="cat-pill" data-filter="preprints">Preprints & Repos <span class="pill-badge">10</span></button>
+        <button class="cat-pill" data-filter="access">Paywall Navigation <span class="pill-badge">7</span></button>
+        <button class="cat-pill" data-filter="libraries">Textbooks & Libraries <span class="pill-badge">19</span></button>
+        <button class="cat-pill" data-filter="courses">Courses & MOOCs <span class="pill-badge">19</span></button>
+        <button class="cat-pill" data-filter="stem">STEM & Math <span class="pill-badge">10</span></button>
+        <button class="cat-pill" data-filter="media-edu">Educational Video <span class="pill-badge">9</span></button>
+        <button class="cat-pill" data-filter="ai-assistants">AI Assistants <span class="pill-badge">13</span></button>
+        <button class="cat-pill" data-filter="curated-dev">FOSS & Dev Tools <span class="pill-badge">11</span></button>
+      </div>
+    </div>
+
+    <main id="catalog-content">
+      <!-- Category: Scholarly Search & Academic Indices -->
+      <section class="category-section" data-category="scholarly" id="cat-scholarly">
+        <div class="category-header">
+          <h2 class="category-title">Scholarly Search & Academic Indices</h2>
+          <span class="category-count">18 resources</span>
+        </div>
+        <div class="cards-grid">
+          <a class="resource-card" href="https://scholar.google.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Google Scholar</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Default starting point for searching peer-reviewed papers, theses, books, abstracts, and court opinions with citation alerts.</p>
+            <div class="card-footer">
+              <span class="tag">Default Starting Point</span>
+              <span class="tag">Citations</span>
+              <span class="tag">Alerts</span>
+              <span class="tag">Multi-Discipline</span>
+              <span class="tag highlight">Global Standard</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.semanticscholar.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Semantic Scholar</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">AI-driven scientific literature search engine by AI2 providing TLDR paper summaries, influence graphs, and citation velocity.</p>
+            <div class="card-footer">
+              <span class="tag">AI Summaries</span>
+              <span class="tag">Citation Graphs</span>
+              <span class="tag">Allen Institute</span>
+              <span class="tag highlight">AI TLDRs</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://openalex.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">OpenAlex</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Open and comprehensive index of 250M+ scholarly works, authors, institutions, and venues with an open API.</p>
+            <div class="card-footer">
+              <span class="tag">250M+ Works</span>
+              <span class="tag">Open API</span>
+              <span class="tag">Bibliometrics</span>
+              <span class="tag highlight">Fully Open</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.base-search.net" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">BASE</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Bielefeld Academic Search Engine indexing over 350 million documents from 11,000+ university and institutional repositories.</p>
+            <div class="card-footer">
+              <span class="tag">350M+ Docs</span>
+              <span class="tag">University Repositories</span>
+              <span class="tag">Open Access</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://core.ac.uk" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">CORE</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">The world's largest aggregator of open access research papers, harvesting full texts from thousands of repositories and journals.</p>
+            <div class="card-footer">
+              <span class="tag">Aggregator</span>
+              <span class="tag">Full Text</span>
+              <span class="tag">Open Access</span>
+              <span class="tag highlight">Largest OA Index</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.lens.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">The Lens</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Global open discovery platform uniting patents and scholarly literature into a searchable innovation knowledge base.</p>
+            <div class="card-footer">
+              <span class="tag">Papers + Patents</span>
+              <span class="tag">Intellectual Property</span>
+              <span class="tag">Analytics</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://paperity.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Paperity</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">First multidisciplinary aggregator of peer-reviewed open access journals and scientific papers across science, medicine, and humanities.</p>
+            <div class="card-footer">
+              <span class="tag">Peer-Reviewed</span>
+              <span class="tag">Journals</span>
+              <span class="tag">Open Access</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.jurn.link/#gsc.tab=0" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">JURN</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Curated academic search engine indexing millions of free full-text articles and theses in the arts, humanities, ecology, and sciences.</p>
+            <div class="card-footer">
+              <span class="tag">Humanities</span>
+              <span class="tag">Free Articles</span>
+              <span class="tag">Arts & Science</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.scienceopen.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">ScienceOpen</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Interactive discovery environment featuring 90M+ publications, thematic researcher collections, and post-publication open peer review.</p>
+            <div class="card-footer">
+              <span class="tag">Open Peer Review</span>
+              <span class="tag">Collections</span>
+              <span class="tag">Discovery</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://scinapse.io" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Scinapse</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Big-data academic search engine with AI paper recommendations, impact factors, citation graphs, and author profiles.</p>
+            <div class="card-footer">
+              <span class="tag">AI Recommendations</span>
+              <span class="tag">Citation Analysis</span>
+              <span class="tag">Big Data</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://app.dimensions.ai" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Dimensions</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Linked research data platform connecting publications with research grants, clinical trials, patents, and policy documents.</p>
+            <div class="card-footer">
+              <span class="tag">Grants & Funding</span>
+              <span class="tag">Clinical Trials</span>
+              <span class="tag">Patents</span>
+              <span class="tag highlight">Linked Data</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://eric.ed.gov" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">ERIC</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Education Resources Information Center sponsored by the US Dept of Education — comprehensive database of educational literature.</p>
+            <div class="card-footer">
+              <span class="tag">Education</span>
+              <span class="tag">Peer-Reviewed</span>
+              <span class="tag">Gov Archive</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://pubmed.ncbi.nlm.nih.gov" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">PubMed</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Premier biomedical and life sciences literature index maintaining 36M+ citations from MEDLINE, journals, and online books.</p>
+            <div class="card-footer">
+              <span class="tag">Biomedical</span>
+              <span class="tag">MEDLINE</span>
+              <span class="tag">NIH</span>
+              <span class="tag highlight">Biomedical Gold Standard</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://europepmc.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Europe PMC</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Open life sciences database providing direct access to 44M+ abstracts and 9M+ full-text articles with integrated preprint linking.</p>
+            <div class="card-footer">
+              <span class="tag">Life Sciences</span>
+              <span class="tag">Full-Text Search</span>
+              <span class="tag">Europe PMC</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://citeseerx.ist.psu.edu" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">CiteSeerX</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Scientific literature digital library and search engine focusing heavily on computer and information science literature and citations.</p>
+            <div class="card-footer">
+              <span class="tag">Computer Science</span>
+              <span class="tag">Autonomous Indexing</span>
+              <span class="tag">Penn State</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://philpapers.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">PhilPapers</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Comprehensive index and bibliography of philosophy maintained by the academic philosophical community, with paper repositories.</p>
+            <div class="card-footer">
+              <span class="tag">Philosophy</span>
+              <span class="tag">Community-Indexed</span>
+              <span class="tag">Bibliography</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://doaj.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">DOAJ</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Directory of Open Access Journals — independent, community-vetted database of high-quality peer-reviewed open access journals.</p>
+            <div class="card-footer">
+              <span class="tag">Vetted Journals</span>
+              <span class="tag">Open Access</span>
+              <span class="tag">Peer-Reviewed</span>
+              <span class="tag highlight">Trusted Quality</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.researchrabbit.ai" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Research Rabbit</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Visual literature mapping tool that builds interactive citation webs, co-authorship graphs, and recommends related papers.</p>
+            <div class="card-footer">
+              <span class="tag">Visual Mapping</span>
+              <span class="tag">Citation Graphs</span>
+              <span class="tag">Paper Trails</span>
+              <span class="tag highlight">Visual Graphs</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Category: Preprints, Repositories & Open Science -->
+      <section class="category-section" data-category="preprints" id="cat-preprints">
+        <div class="category-header">
+          <h2 class="category-title">Preprints, Repositories & Open Science</h2>
+          <span class="category-count">10 resources</span>
+        </div>
+        <div class="cards-grid">
+          <a class="resource-card" href="https://arxiv.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">arXiv</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">The definitive open-access preprint server for physics, mathematics, computer science, quantitative biology, and statistics.</p>
+            <div class="card-footer">
+              <span class="tag">Preprints</span>
+              <span class="tag">Physics/Math/CS</span>
+              <span class="tag">Cornell</span>
+              <span class="tag highlight">Preprint Standard</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.biorxiv.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">bioRxiv</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Cold Spring Harbor Laboratory preprint server for the biological sciences, enabling rapid sharing of findings prior to peer review.</p>
+            <div class="card-footer">
+              <span class="tag">Biology</span>
+              <span class="tag">Cold Spring Harbor</span>
+              <span class="tag">Preprints</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.medrxiv.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">medRxiv</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Preprint server for the health sciences distributing complete but uncertified medical and clinical research papers.</p>
+            <div class="card-footer">
+              <span class="tag">Medicine</span>
+              <span class="tag">Clinical Research</span>
+              <span class="tag">Yale / BMJ</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://chemrxiv.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">ChemRxiv</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">The premier preprint server for chemical science and related fields, co-managed by leading global chemical societies.</p>
+            <div class="card-footer">
+              <span class="tag">Chemistry</span>
+              <span class="tag">Preprints</span>
+              <span class="tag">ACS / RSC</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.ssrn.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">SSRN</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Social Science Research Network preprint repository dedicated to the rapid worldwide dissemination of research in economics, law, and business.</p>
+            <div class="card-footer">
+              <span class="tag">Economics & Law</span>
+              <span class="tag">Social Science</span>
+              <span class="tag">Working Papers</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://osf.io" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">OSF</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Open Science Framework — free platform supporting researchers in collaborating, preregistering studies, and archiving project data.</p>
+            <div class="card-footer">
+              <span class="tag">Project Hosting</span>
+              <span class="tag">Preregistration</span>
+              <span class="tag">Open Science</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://zenodo.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Zenodo</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">CERN-hosted universal open repository allowing researchers to upload datasets, software, code, and reports with free citable DOIs.</p>
+            <div class="card-footer">
+              <span class="tag">CERN</span>
+              <span class="tag">Free DOIs</span>
+              <span class="tag">Data & Software</span>
+              <span class="tag highlight">Free DOI Minting</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://figshare.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Figshare</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Online digital repository where researchers can preserve, cite, and share all of their research outputs including figures, posters, and datasets.</p>
+            <div class="card-footer">
+              <span class="tag">Figures & Data</span>
+              <span class="tag">Citable Outputs</span>
+              <span class="tag">Open Repos</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://nodes.desci.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">DeSci Nodes</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Decentralized science publishing platform for composable, verifiable research graphs, compute notebooks, and open replication.</p>
+            <div class="card-footer">
+              <span class="tag">DeSci</span>
+              <span class="tag">Web3 Science</span>
+              <span class="tag">Research Graphs</span>
+              <span class="tag highlight">Decentralized</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://orcid.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">ORCID</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Persistent digital identifier distinguishing every researcher and connecting publications, peer reviews, and grants across organizations.</p>
+            <div class="card-footer">
+              <span class="tag">Researcher ID</span>
+              <span class="tag">Persistent Identifier</span>
+              <span class="tag">Global Registry</span>
+              <span class="tag highlight">Essential for Researchers</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Category: Paywall Navigation & Legal Open Access -->
+      <section class="category-section" data-category="access" id="cat-access">
+        <div class="category-header">
+          <h2 class="category-title">Paywall Navigation & Legal Open Access</h2>
+          <span class="category-count">7 resources</span>
+        </div>
+        <div class="cards-grid">
+          <a class="resource-card" href="https://unpaywall.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Unpaywall</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Browser extension and database harvesting legal open-access copies from 50,000+ publishers and institutional repositories worldwide.</p>
+            <div class="card-footer">
+              <span class="tag">Step 1 Always</span>
+              <span class="tag">Browser Extension</span>
+              <span class="tag">Legal OA</span>
+              <span class="tag highlight">Step 1 Always</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://openaccessbutton.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Open Access Button</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Free tool by OA.works to find free versions of paywalled papers or automatically email authors requesting self-archived repository preprints.</p>
+            <div class="card-footer">
+              <span class="tag">Step 2</span>
+              <span class="tag">Author Request</span>
+              <span class="tag">OA.works</span>
+              <span class="tag highlight">Step 2</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://scholar.archive.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Scholar.archive.org</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Internet Archive full-text scholarly search engine preserving over 25 million open access papers, journals, and digitized literature.</p>
+            <div class="card-footer">
+              <span class="tag">Step 4</span>
+              <span class="tag">25M+ Preserved Papers</span>
+              <span class="tag">Internet Archive</span>
+              <span class="tag highlight">25M+ Preserved</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.research4life.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Research4Life</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Global partnership providing researchers in eligible institutions (including Nepal) free institutional access to up to 200,000 journals.</p>
+            <div class="card-footer">
+              <span class="tag">200k Free Journals</span>
+              <span class="tag">Nepal Eligible</span>
+              <span class="tag">Institutional</span>
+              <span class="tag highlight">Nepal Institutions</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.jstor.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">JSTOR Free Tier</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Digital library of academic journals, books, and primary sources providing 100 free full-text articles per month with a free personal account.</p>
+            <div class="card-footer">
+              <span class="tag">100 Free Articles/Mo</span>
+              <span class="tag">Primary Sources</span>
+              <span class="tag">Personal Account</span>
+              <span class="tag highlight">100 Articles/Mo</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.inasp.info" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">INASP</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">International development network supporting researchers across South Asia and Africa with subsidized journal access and research training.</p>
+            <div class="card-footer">
+              <span class="tag">South Asia Access</span>
+              <span class="tag">Journal Programs</span>
+              <span class="tag">Capacity Building</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.worldcat.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">WorldCat</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">The world's largest library catalogue connecting 10,000+ libraries to locate physical books, digital editions, and interlibrary loans.</p>
+            <div class="card-footer">
+              <span class="tag">Global Library Union</span>
+              <span class="tag">Interlibrary Loan</span>
+              <span class="tag">Find in Library</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Category: Textbooks, Classics & Digital Libraries -->
+      <section class="category-section" data-category="libraries" id="cat-libraries">
+        <div class="category-header">
+          <h2 class="category-title">Textbooks, Classics & Digital Libraries</h2>
+          <span class="category-count">19 resources</span>
+        </div>
+        <div class="cards-grid">
+          <a class="resource-card" href="https://shadowlibraries.github.io/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Shadow Libraries Guide</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Educational resource guide and index documenting academic shadow libraries, digital preservation archives, and open scholarly access models.</p>
+            <div class="card-footer">
+              <span class="tag">Resource Guide</span>
+              <span class="tag">Preservation</span>
+              <span class="tag">Academic Freedom</span>
+              <span class="tag highlight">Documentation</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://open.umn.edu/opentextbooks/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Open Textbook Library</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Curated catalogue of 1,500+ openly licensed, peer-reviewed higher education textbooks funded by the University of Minnesota.</p>
+            <div class="card-footer">
+              <span class="tag">1,500+ Textbooks</span>
+              <span class="tag">College Level</span>
+              <span class="tag">Univ of Minnesota</span>
+              <span class="tag highlight">1,500+ Textbooks</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://libretexts.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">LibreTexts</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Massive open-source textbook platform serving millions of students with interactive online books across chemistry, biology, math, and physics.</p>
+            <div class="card-footer">
+              <span class="tag">STEM Textbooks</span>
+              <span class="tag">Interactive Labs</span>
+              <span class="tag">Open Education</span>
+              <span class="tag highlight">Massive STEM</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://openstax.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">OpenStax</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Rice University non-profit publisher providing 100% free, peer-reviewed, openly licensed textbooks for high-enrollment college courses.</p>
+            <div class="card-footer">
+              <span class="tag">College Textbooks</span>
+              <span class="tag">Rice University</span>
+              <span class="tag">Peer-Reviewed</span>
+              <span class="tag highlight">Rice University</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://bookboon.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Bookboon</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Vast library of free downloadable digital textbooks focused on engineering, business, finance, and software development for students.</p>
+            <div class="card-footer">
+              <span class="tag">Engineering & IT</span>
+              <span class="tag">Economics</span>
+              <span class="tag">Free PDFs</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.ncbi.nlm.nih.gov/books/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">NCBI Bookshelf</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Free online access to books, reports, and reference databases in life science, biology, and healthcare provided by the NLM and NIH.</p>
+            <div class="card-footer">
+              <span class="tag">Biomedical Books</span>
+              <span class="tag">Healthcare</span>
+              <span class="tag">NLM / NIH</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.doabooks.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">DOAB</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Directory of Open Access Books indexing thousands of peer-reviewed academic open access books from leading international university presses.</p>
+            <div class="card-footer">
+              <span class="tag">Academic Books</span>
+              <span class="tag">University Presses</span>
+              <span class="tag">Peer-Reviewed</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.oapen.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">OAPEN</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Dedicated digital library and dissemination platform for peer-reviewed open access books in the humanities and social sciences.</p>
+            <div class="card-footer">
+              <span class="tag">Humanities</span>
+              <span class="tag">Social Sciences</span>
+              <span class="tag">Open Access</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.gutenberg.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Project Gutenberg</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">The oldest digital library offering over 70,000 free public domain e-books, including foundational world literature and classic philosophy.</p>
+            <div class="card-footer">
+              <span class="tag">70,000+ Classics</span>
+              <span class="tag">Public Domain</span>
+              <span class="tag">EPUB / Kindle</span>
+              <span class="tag highlight">70,000+ Classics</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://standardebooks.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Standard Ebooks</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Beautifully typeset, meticulously proofread, and open-source editions of public domain literature built to modern typography standards.</p>
+            <div class="card-footer">
+              <span class="tag">Typography</span>
+              <span class="tag">Polished Classics</span>
+              <span class="tag">Clean Code</span>
+              <span class="tag highlight">Beautiful Typesetting</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.wikisource.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Wikisource</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Online library of free-content source texts and historical documents translated, transcribed, and proofread by Wikimedia contributors.</p>
+            <div class="card-footer">
+              <span class="tag">Primary Sources</span>
+              <span class="tag">Wikimedia</span>
+              <span class="tag">Historical Texts</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://manybooks.net" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">ManyBooks</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Well-curated digital catalogue of over 50,000 free e-books across classical and contemporary genres with multi-format downloads.</p>
+            <div class="card-footer">
+              <span class="tag">50,000+ E-Books</span>
+              <span class="tag">Fiction & Non-Fiction</span>
+              <span class="tag">Multi-Format</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://openlibrary.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Open Library</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">An open, editable library catalogue initiative by the Internet Archive aiming to create a web page for every book ever published.</p>
+            <div class="card-footer">
+              <span class="tag">Borrow Books</span>
+              <span class="tag">Universal Catalog</span>
+              <span class="tag">Internet Archive</span>
+              <span class="tag highlight">Borrow Digitized Books</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://archive.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Internet Archive</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Universal digital library offering free universal access to millions of books, historical software, video recordings, and historical web pages.</p>
+            <div class="card-footer">
+              <span class="tag">Universal Library</span>
+              <span class="tag">Books, Media, Code</span>
+              <span class="tag">Wayback Machine</span>
+              <span class="tag highlight">Universal Library</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.hathitrust.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">HathiTrust</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Collaborative partnership of major academic research libraries preserving millions of digitized titles with millions in the public domain.</p>
+            <div class="card-footer">
+              <span class="tag">Research Libraries</span>
+              <span class="tag">Public Domain</span>
+              <span class="tag">Preservation</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.bookfusion.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">BookFusion</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Modern cloud e-book reader and personal digital library manager with cross-device reading progress, highlights, and shelf sync.</p>
+            <div class="card-footer">
+              <span class="tag">Cloud Reader</span>
+              <span class="tag">EPUB / PDF</span>
+              <span class="tag">Reading Sync</span>
+              <span class="tag highlight">Free Plan</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://openculture.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Open Culture</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Curated cultural and educational media portal indexing thousands of free audiobooks, classic movies, and university courses.</p>
+            <div class="card-footer">
+              <span class="tag">Audiobooks</span>
+              <span class="tag">Classic Movies</span>
+              <span class="tag">Online Courses</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://libbyapp.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Libby</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Sleek reading app by OverDrive to borrow free digital e-books, audiobooks, and magazines using any local or institutional library card.</p>
+            <div class="card-footer">
+              <span class="tag">Library Card</span>
+              <span class="tag">E-Books & Audio</span>
+              <span class="tag">OverDrive</span>
+              <span class="tag highlight">Use Library Card</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://liber3.eth.limo/#/?" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Liber3</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Decentralized IPFS and Ethereum Name Service shadow library offering resilient access to research papers, textbooks, and literature.</p>
+            <div class="card-footer">
+              <span class="tag">IPFS / ENS</span>
+              <span class="tag">Decentralized</span>
+              <span class="tag">Shadow Library</span>
+              <span class="tag highlight">Decentralized</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Category: Courses, MOOCs & Developer Curricula -->
+      <section class="category-section" data-category="courses" id="cat-courses">
+        <div class="category-header">
+          <h2 class="category-title">Courses, MOOCs & Developer Curricula</h2>
+          <span class="category-count">19 resources</span>
+        </div>
+        <div class="cards-grid">
+          <a class="resource-card" href="https://www.uopeople.edu" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">University of the People</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">100% online, tuition-free, US-accredited university offering undergraduate and graduate degree programs globally.</p>
+            <div class="card-footer">
+              <span class="tag">Tuition-Free Degree</span>
+              <span class="tag">US Accredited</span>
+              <span class="tag">Online College</span>
+              <span class="tag highlight">Tuition-Free Degree</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.wqu.edu/mscfe-apply" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">WorldQuant University (MScFE)</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Fully accredited, 100% tuition-free online Master of Science in Financial Engineering covering quantitative modeling and python.</p>
+            <div class="card-footer">
+              <span class="tag">Tuition-Free MSc</span>
+              <span class="tag">Quant Finance</span>
+              <span class="tag">Accredited</span>
+              <span class="tag highlight">Tuition-Free MSc</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://ocw.mit.edu" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">MIT OpenCourseWare</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Free and open publication of material from thousands of MIT undergraduate and graduate courses spanning all departments.</p>
+            <div class="card-footer">
+              <span class="tag">2,500+ Courses</span>
+              <span class="tag">Syllabi & Exams</span>
+              <span class="tag">MIT Lectures</span>
+              <span class="tag highlight">2,500+ MIT Courses</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://nptel.ac.in" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">NPTEL</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">National Programme on Technology Enhanced Learning by IITs and IISc providing comprehensive engineering and science video courses.</p>
+            <div class="card-footer">
+              <span class="tag">IIT / IISc</span>
+              <span class="tag">Engineering Courses</span>
+              <span class="tag">India MOOC</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://swayam.gov.in" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">SWAYAM</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Indian government MOOC platform offering free credit-bearing school, undergraduate, and postgraduate courses from leading faculties.</p>
+            <div class="card-footer">
+              <span class="tag">Credit-Bearing</span>
+              <span class="tag">Gov MOOC</span>
+              <span class="tag">Free Courses</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.edx.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">edX</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Global non-profit online learning platform hosting thousands of university courses with free audit access to video lectures and materials.</p>
+            <div class="card-footer">
+              <span class="tag">Audit Free</span>
+              <span class="tag">Harvard & MIT</span>
+              <span class="tag">University MOOCs</span>
+              <span class="tag highlight">Audit Mode Free</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.coursera.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Coursera</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Online learning platform partnering with top universities and companies with free audit access to thousands of course materials.</p>
+            <div class="card-footer">
+              <span class="tag">Audit Mode Free</span>
+              <span class="tag">University Courses</span>
+              <span class="tag">Industry Certs</span>
+              <span class="tag highlight">Audit Mode Free</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.saylor.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Saylor Academy</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Non-profit providing free, self-paced, college-level online courses with free certificate of completions and transferable college credits.</p>
+            <div class="card-footer">
+              <span class="tag">Free Certificates</span>
+              <span class="tag">Self-Paced</span>
+              <span class="tag">College Credit</span>
+              <span class="tag highlight">Free Certificates</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.open.edu/openlearn/" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">OpenLearn</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Free learning portal by The Open University offering hundreds of bite-sized courses, interactive activities, and digital badges.</p>
+            <div class="card-footer">
+              <span class="tag">The Open University</span>
+              <span class="tag">Digital Badges</span>
+              <span class="tag">Short Courses</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.classcentral.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Class Central</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">The world's leading search engine and review portal for online courses, MOOCs, and free university certificates worldwide.</p>
+            <div class="card-footer">
+              <span class="tag">MOOC Search</span>
+              <span class="tag">Course Reviews</span>
+              <span class="tag">Aggregator</span>
+              <span class="tag highlight">MOOC Search Engine</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://cs50.harvard.edu" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Harvard CS50</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Harvard University's legendary introduction to computer science and programming, featuring free lectures, problem sets, and certificates.</p>
+            <div class="card-footer">
+              <span class="tag">Harvard CS</span>
+              <span class="tag">Free Certificate</span>
+              <span class="tag">Gold Standard</span>
+              <span class="tag highlight">Free Certificate</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.freecodecamp.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">freeCodeCamp</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Non-profit interactive learning community offering a 3,000-hour full-stack web development and data science curriculum with free certs.</p>
+            <div class="card-footer">
+              <span class="tag">3,000hr Curriculum</span>
+              <span class="tag">Interactive Coding</span>
+              <span class="tag">Free Certifications</span>
+              <span class="tag highlight">3,000hr Curriculum</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.theodinproject.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">The Odin Project</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Free, open-source full-stack web development curriculum combining portfolio projects, Git, JavaScript, Node.js, and Ruby on Rails.</p>
+            <div class="card-footer">
+              <span class="tag">Full-Stack Dev</span>
+              <span class="tag">Portfolio Projects</span>
+              <span class="tag">Open Source</span>
+              <span class="tag highlight">Project-Based</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://learn.microsoft.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Microsoft Learn</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Interactive modular training, certification pathways, and hands-on cloud sandboxes for Azure, C#, AI, and software engineering.</p>
+            <div class="card-footer">
+              <span class="tag">Free Sandboxes</span>
+              <span class="tag">Azure & Cloud</span>
+              <span class="tag">Microsoft Certs</span>
+              <span class="tag highlight">Free Sandboxes</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://skillshop.withgoogle.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Google Skillshop</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Official Google training platform offering free interactive training modules and industry certifications for Google tools and cloud.</p>
+            <div class="card-footer">
+              <span class="tag">Google Certifications</span>
+              <span class="tag">Analytics & Cloud</span>
+              <span class="tag">Free Training</span>
+              <span class="tag highlight">Google Certified</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://skillsbuild.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">IBM SkillsBuild</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">IBM workforce training program delivering free courses and digital credentials in AI, cybersecurity, cloud computing, and data analytics.</p>
+            <div class="card-footer">
+              <span class="tag">IBM Credentials</span>
+              <span class="tag">AI & Cybersecurity</span>
+              <span class="tag">Free Badges</span>
+              <span class="tag highlight">Free IBM Credentials</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.netacad.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Cisco Networking Academy</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Comprehensive IT education program offering free self-paced courses in networking, cybersecurity, Python, and Linux systems.</p>
+            <div class="card-footer">
+              <span class="tag">Networking & CCNA</span>
+              <span class="tag">Cybersecurity</span>
+              <span class="tag">Cisco Badges</span>
+              <span class="tag highlight">Free Networking</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.kaggle.com/learn" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Kaggle Learn</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Practical, hands-on micro-courses in Python, Pandas, Machine Learning, Deep Learning, and SQL running in live browser notebooks.</p>
+            <div class="card-footer">
+              <span class="tag">Data Science</span>
+              <span class="tag">Python & ML</span>
+              <span class="tag">Browser Notebooks</span>
+              <span class="tag highlight">Hands-on Notebooks</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://alison.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Alison</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Free online education portal with thousands of CPD-accredited certificate and diploma courses across workplace and technical skills.</p>
+            <div class="card-footer">
+              <span class="tag">Free Certificates</span>
+              <span class="tag">Workplace Skills</span>
+              <span class="tag">Diplomas</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Category: Interactive STEM, Math & Simulation Tools -->
+      <section class="category-section" data-category="stem" id="cat-stem">
+        <div class="category-header">
+          <h2 class="category-title">Interactive STEM, Math & Simulation Tools</h2>
+          <span class="category-count">10 resources</span>
+        </div>
+        <div class="cards-grid">
+          <a class="resource-card" href="https://apps.ankiweb.net" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Anki</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Powerful, open-source spaced-repetition flashcard system that optimizes long-term memory retention for complex studies and languages.</p>
+            <div class="card-footer">
+              <span class="tag">Spaced Repetition</span>
+              <span class="tag">Active Recall</span>
+              <span class="tag">Open Source</span>
+              <span class="tag highlight">Memory Optimization</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.geogebra.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">GeoGebra</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Dynamic mathematics software joining 2D/3D graphing, geometry, algebra, calculus, and interactive classroom worksheets.</p>
+            <div class="card-footer">
+              <span class="tag">Dynamic Geometry</span>
+              <span class="tag">3D Graphing</span>
+              <span class="tag">Calculus</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.desmos.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Desmos</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Next-generation browser graphing calculator and interactive mathematical sandbox used by millions of students and educators worldwide.</p>
+            <div class="card-footer">
+              <span class="tag">Graphing Calculator</span>
+              <span class="tag">Math Visualizer</span>
+              <span class="tag">Browser App</span>
+              <span class="tag highlight">Graphing Calculator</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://phet.colorado.edu" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">PhET Interactive Simulations</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">University of Colorado research project creating interactive, game-like simulations across physics, chemistry, biology, and math.</p>
+            <div class="card-footer">
+              <span class="tag">Physics Sims</span>
+              <span class="tag">Chemistry</span>
+              <span class="tag">Univ of Colorado</span>
+              <span class="tag highlight">Award-Winning Sims</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://tutorial.math.lamar.edu" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Paul's Online Math Notes</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Lamar University professor Paul Dawkins' renowned, crystal-clear online notes and cheat sheets for Algebra through Calculus III.</p>
+            <div class="card-footer">
+              <span class="tag">Calculus I-III</span>
+              <span class="tag">Cheat Sheets</span>
+              <span class="tag">Differential Equations</span>
+              <span class="tag highlight">Renowned Cheat Sheets</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://mathworld.wolfram.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Wolfram MathWorld</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">The web's most extensive, rigorously vetted mathematical encyclopedia containing thousands of detailed entries and formulas.</p>
+            <div class="card-footer">
+              <span class="tag">Math Encyclopedia</span>
+              <span class="tag">Wolfram</span>
+              <span class="tag">Rigorous Theory</span>
+              <span class="tag highlight">Authoritative Encyclopedia</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://projecteuler.net" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Project Euler</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Series of challenging computational and mathematical programming puzzles requiring mathematical insight and algorithmic efficiency.</p>
+            <div class="card-footer">
+              <span class="tag">Coding Puzzles</span>
+              <span class="tag">Number Theory</span>
+              <span class="tag">Algorithms</span>
+              <span class="tag highlight">Math Puzzles</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://octave.org" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">GNU Octave</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">High-level programming language and scientific computation suite with numerical tools largely compatible with MATLAB.</p>
+            <div class="card-footer">
+              <span class="tag">MATLAB Alternative</span>
+              <span class="tag">Numerical Computing</span>
+              <span class="tag">FOSS</span>
+              <span class="tag highlight">Free MATLAB Alternative</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://pubchem.ncbi.nlm.nih.gov" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">PubChem</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">National Center for Biotechnology Information (NCBI) world-leading open chemical database of molecules, formulas, and bioactivities.</p>
+            <div class="card-footer">
+              <span class="tag">Chemical Database</span>
+              <span class="tag">Molecular Structures</span>
+              <span class="tag">NIH</span>
+              <span class="tag highlight">NIH Chemical Database</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://ptable.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">PTable</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">The web's most comprehensive interactive periodic table with live electron configurations, isotopes, orbital visuals, and compounds.</p>
+            <div class="card-footer">
+              <span class="tag">Interactive Periodic Table</span>
+              <span class="tag">Orbitals</span>
+              <span class="tag">Isotopes</span>
+              <span class="tag highlight">Interactive Periodic Table</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Category: Educational Channels & Visual Science -->
+      <section class="category-section" data-category="media-edu" id="cat-media-edu">
+        <div class="category-header">
+          <h2 class="category-title">Educational Channels & Visual Science</h2>
+          <span class="category-count">9 resources</span>
+        </div>
+        <div class="cards-grid">
+          <a class="resource-card" href="https://www.youtube.com/@3blue1brown" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">3Blue1Brown</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Grant Sanderson's iconic channel explaining higher mathematics through custom Python animations, geometric intuition, and beauty.</p>
+            <div class="card-footer">
+              <span class="tag">Visual Maths</span>
+              <span class="tag">Linear Algebra</span>
+              <span class="tag">Calculus Intuition</span>
+              <span class="tag highlight">Visual Maths</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.youtube.com/@statquest" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">StatQuest with Josh Starmer</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Breaks down complex statistics, data science, machine learning, and deep learning algorithms into bite-sized, visual concepts.</p>
+            <div class="card-footer">
+              <span class="tag">Machine Learning</span>
+              <span class="tag">Statistics</span>
+              <span class="tag">Bite-Sized</span>
+              <span class="tag highlight">ML Demystified</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.youtube.com/@mitocw" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">MIT OpenCourseWare Video</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Uncut full-semester undergraduate and graduate video lecture recordings delivered by leading MIT faculty across all STEM disciplines.</p>
+            <div class="card-footer">
+              <span class="tag">Full Lectures</span>
+              <span class="tag">MIT Faculty</span>
+              <span class="tag">University Depth</span>
+              <span class="tag highlight">Full MIT Lectures</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.youtube.com/@kurzgesagt" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Kurzgesagt – In a Nutshell</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Distinctively animated videos explaining existential science, biology, physics, and cosmic mysteries with peer-reviewed scripts.</p>
+            <div class="card-footer">
+              <span class="tag">Animated Science</span>
+              <span class="tag">Physics & Biology</span>
+              <span class="tag">Cosmology</span>
+              <span class="tag highlight">Peer-Reviewed Scripts</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.youtube.com/@veritasium" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Veritasium</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Derek Muller's thought-provoking science documentaries exploring counterintuitive physics misconceptions, experiments, and history.</p>
+            <div class="card-footer">
+              <span class="tag">Physics Docs</span>
+              <span class="tag">Counterintuitive Science</span>
+              <span class="tag">Experiments</span>
+              <span class="tag highlight">Physics Documentaries</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.youtube.com/@crashcourse" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">CrashCourse</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Fast-paced, high-production introductory video courses across world history, literature, physics, computer science, and biology.</p>
+            <div class="card-footer">
+              <span class="tag">Fast Surveys</span>
+              <span class="tag">History & Science</span>
+              <span class="tag">High Production</span>
+              <span class="tag highlight">Fast Surveys</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.youtube.com/@freecodecamp" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">freeCodeCamp.org Channel</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Multi-hour ad-free video masterclasses covering programming languages, cloud certifications, devops, and software engineering.</p>
+            <div class="card-footer">
+              <span class="tag">Full Dev Masterclasses</span>
+              <span class="tag">No Ads</span>
+              <span class="tag">Coding Courses</span>
+              <span class="tag highlight">Full Masterclasses</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.youtube.com/@thecodingtrain" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">The Coding Train</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Daniel Shiffman's joyful creative coding tutorials exploring algorithmic art, neural networks, p5.js, physics engines, and generative systems.</p>
+            <div class="card-footer">
+              <span class="tag">Creative Coding</span>
+              <span class="tag">p5.js</span>
+              <span class="tag">Simulations & AI</span>
+              <span class="tag highlight">Creative Coding</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.youtube.com/@fireship" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Fireship</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">High-velocity, code-dense 100-second architectural breakdowns and tutorials covering modern developer tech stacks and frameworks.</p>
+            <div class="card-footer">
+              <span class="tag">100s Explanations</span>
+              <span class="tag">Modern Tech Stacks</span>
+              <span class="tag">Dev Overviews</span>
+              <span class="tag highlight">100s Overviews</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Category: AI Research & Synthesis Assistants -->
+      <section class="category-section" data-category="ai-assistants" id="cat-ai-assistants">
+        <div class="category-header">
+          <h2 class="category-title">AI Research & Synthesis Assistants</h2>
+          <span class="category-count">13 resources</span>
+        </div>
+        <div class="cards-grid">
+          <a class="resource-card" href="https://chatgpt.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">ChatGPT</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">OpenAI conversational model for brainstorming, code synthesis, logic breakdown, and drafting assistance (free tier available).</p>
+            <div class="card-footer">
+              <span class="tag">OpenAI</span>
+              <span class="tag">Reasoning</span>
+              <span class="tag">Code & Writing</span>
+              <span class="tag highlight">Free Tier</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://claude.ai" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Claude</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Anthropic frontier AI model with exceptional long-context reading, thoughtful analysis, nuanced writing, and coding capability.</p>
+            <div class="card-footer">
+              <span class="tag">Anthropic</span>
+              <span class="tag">Long Context</span>
+              <span class="tag">Deep Analysis</span>
+              <span class="tag highlight">Long Context</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://gemini.google.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Gemini</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Google multimodal AI assistant with direct integration with web search, YouTube transcripts, and Google Workspace research docs.</p>
+            <div class="card-footer">
+              <span class="tag">Google DeepMind</span>
+              <span class="tag">Multimodal</span>
+              <span class="tag">Real-Time Web</span>
+              <span class="tag highlight">Multimodal</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.perplexity.ai" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Perplexity</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">AI answer engine combining conversational answers with real-time web grounding and inline citation links for every fact stated.</p>
+            <div class="card-footer">
+              <span class="tag">Cited Search</span>
+              <span class="tag">Web Grounded</span>
+              <span class="tag">Fact Checked</span>
+              <span class="tag highlight">Inline Citations</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://notebooklm.google.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">NotebookLM</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Google personalized AI research notebook grounded strictly in your uploaded PDFs, audio, and documents with citation numbers.</p>
+            <div class="card-footer">
+              <span class="tag">Source Grounded</span>
+              <span class="tag">PDF Synthesis</span>
+              <span class="tag">Audio Overviews</span>
+              <span class="tag highlight">Upload Your PDFs</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://huggingface.co/chat" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">HuggingChat</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">100% open-source conversational AI interface powered by the latest community open-weights models like Llama, Mistral, and Qwen.</p>
+            <div class="card-footer">
+              <span class="tag">Open Weights</span>
+              <span class="tag">Hugging Face</span>
+              <span class="tag">Privacy-Friendly</span>
+              <span class="tag highlight">Open Source AI</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://scispace.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">SciSpace</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">AI research copilot designed to explain complex academic papers, simplify formulas, and extract structured findings from literature.</p>
+            <div class="card-footer">
+              <span class="tag">Paper Copilot</span>
+              <span class="tag">Equation Explainer</span>
+              <span class="tag">Literature AI</span>
+              <span class="tag highlight">Paper Copilot</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://elicit.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Elicit</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">AI research assistant that automates literature review workflows, finding papers without exact keyword matches and extracting data.</p>
+            <div class="card-footer">
+              <span class="tag">Literature Reviews</span>
+              <span class="tag">Data Extraction</span>
+              <span class="tag">Semantic Match</span>
+              <span class="tag highlight">Lit Review Automation</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://anara.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Anara</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">AI research workspace and writing assistant that searches your knowledge base and web, citing every single sentence back to source papers.</p>
+            <div class="card-footer">
+              <span class="tag">Source Citations</span>
+              <span class="tag">Writing Assistant</span>
+              <span class="tag">Research AI</span>
+              <span class="tag highlight">Cites Sources</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.connectedpapers.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Connected Papers</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Visual discovery tool to explore interconnected academic papers in a graph based on co-citation and bibliographic coupling.</p>
+            <div class="card-footer">
+              <span class="tag">Visual Graphs</span>
+              <span class="tag">Citation Clusters</span>
+              <span class="tag">Paper Discovery</span>
+              <span class="tag highlight">Visual Graphs</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.litmaps.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Litmaps</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Interactive citation mapping software that visualizes how research papers relate chronologically and alerts you to emerging studies.</p>
+            <div class="card-footer">
+              <span class="tag">Citation Maps</span>
+              <span class="tag">Literature Tracking</span>
+              <span class="tag">Chronology</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.wolframalpha.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Wolfram Alpha</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Computational intelligence engine computing expert-level answers using curated algorithms and knowledge bases across math, physics, and science.</p>
+            <div class="card-footer">
+              <span class="tag">Computational Engine</span>
+              <span class="tag">Step-by-Step</span>
+              <span class="tag">Symbolic Math</span>
+              <span class="tag highlight">Computational Math</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://mathpix.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Mathpix</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">High-accuracy document intelligence tool converting images, screenshots, and handwritten equations directly into clean LaTeX, Markdown, or MathML.</p>
+            <div class="card-footer">
+              <span class="tag">OCR to LaTeX</span>
+              <span class="tag">Mathpix Snip</span>
+              <span class="tag">Markdown Conversion</span>
+              <span class="tag highlight">Equation OCR</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- Category: Curated Megathreads, FOSS & Developer Utilities -->
+      <section class="category-section" data-category="curated-dev" id="cat-curated-dev">
+        <div class="category-header">
+          <h2 class="category-title">Curated Megathreads, FOSS & Developer Utilities</h2>
+          <span class="category-count">11 resources</span>
+        </div>
+        <div class="cards-grid">
+          <a class="resource-card" href="https://fmhy.net" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">FMHY</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">FreeMediaHeckYeah — the internet's largest, community-vetted wiki indexing free digital tools, learning platforms, and media archives.</p>
+            <div class="card-footer">
+              <span class="tag">Wiki Megathread</span>
+              <span class="tag">Free Media</span>
+              <span class="tag">Community Curated</span>
+              <span class="tag highlight">Community Megathread</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://tbcpl.lol" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">TBCPL</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">The Big Cyber Privacy List — comprehensive curated directory of privacy tools, secure operating systems, and encrypted communication.</p>
+            <div class="card-footer">
+              <span class="tag">Privacy</span>
+              <span class="tag">Security Guides</span>
+              <span class="tag">Encryption</span>
+              <span class="tag highlight">Privacy Directory</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.opensourcealternative.to" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Open Source Alternative</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Curated database of verified open-source and self-hosted software replacements for proprietary SaaS services.</p>
+            <div class="card-footer">
+              <span class="tag">Self-Hosted</span>
+              <span class="tag">Open Source</span>
+              <span class="tag">SaaS Replacements</span>
+              <span class="tag highlight">SaaS Replacements</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://alternativeto.net" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">AlternativeTo</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Crowdsourced platform to find free, freeware, and open-source software alternatives to expensive proprietary programs.</p>
+            <div class="card-footer">
+              <span class="tag">Software Alternatives</span>
+              <span class="tag">Crowdsourced</span>
+              <span class="tag">FOSS & Free</span>
+              <span class="tag highlight">Crowdsourced</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.fosshub.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">FossHub</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Clean, adware-free, spyware-free download hub providing verified direct downloads for popular open-source software binaries.</p>
+            <div class="card-footer">
+              <span class="tag">Clean Downloads</span>
+              <span class="tag">Verified Binaries</span>
+              <span class="tag">FOSS</span>
+              <span class="tag highlight">Malware-Free Downloads</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://itsfoss.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">It's FOSS</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Trusted online publication delivering Linux news, practical terminal guides, desktop distro reviews, and open-source tutorials.</p>
+            <div class="card-footer">
+              <span class="tag">Linux</span>
+              <span class="tag">Distro Reviews</span>
+              <span class="tag">Tutorials</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.zyte.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Zyte</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Enterprise-grade web data extraction and smart proxy infrastructure with automated unblocking and headless browser rendering.</p>
+            <div class="card-footer">
+              <span class="tag">Free w/ GitHub Student Pack</span>
+              <span class="tag">Web Scraping</span>
+              <span class="tag">Smart Proxies</span>
+              <span class="tag highlight">Free w/ Student Pack</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://phonebook.cz" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Phonebook.cz</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">IntelligenceX reconnaissance engine for discovering subdomains, email addresses, and credentials across domain registries.</p>
+            <div class="card-footer">
+              <span class="tag">Free with .xavier.edu.np</span>
+              <span class="tag">OSINT Recon</span>
+              <span class="tag">Domains</span>
+              <span class="tag highlight">Free with .xavier.edu.np</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://www.overleaf.com" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Overleaf / Mufy</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Real-time collaborative cloud LaTeX and markup editor for drafting, reviewing, and publishing academic papers and theses.</p>
+            <div class="card-footer">
+              <span class="tag">LaTeX Collaboration</span>
+              <span class="tag">Mufy</span>
+              <span class="tag">Academic Writing</span>
+              <span class="tag highlight">Collaborative LaTeX</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://jitter.video" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Jitter</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Intuitive motion design studio in the browser for designing animated UI components, interactions, and exporting Lottie/video.</p>
+            <div class="card-footer">
+              <span class="tag">Motion Design</span>
+              <span class="tag">Lottie / MP4</span>
+              <span class="tag">UI Animation</span>
+              <span class="tag highlight">Browser Animation</span>
+            </div>
+          </a>
+
+          <a class="resource-card" href="https://yarn.co" target="_blank" rel="noopener noreferrer">
+            <div class="card-top">
+              <span class="card-name">Yarn</span>
+              <span class="card-arrow"><svg viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg></span>
+            </div>
+            <p class="card-desc">Searchable video database allowing instant discovery of movie, TV show, and music video dialogue clips and quotes.</p>
+            <div class="card-footer">
+              <span class="tag">Video Clips</span>
+              <span class="tag">Quotes Search</span>
+              <span class="tag">Dialogue Discovery</span>
+            </div>
+          </a>
+        </div>
+      </section>
+
+      <!-- No Results Message -->
+      <div id="no-results" class="no-results">
+        <p>No resources found matching your search. Try different keywords or select "All Resources".</p>
+      </div>
+    </main>
+
+    <footer>
+      <span>&copy; Diwash Mainali · Library Catalogue (116 Resources)</span>
+      <a class="back-link" href="./" style="margin-left: auto;">
+        <span>Back to Home</span>
+      </a>
+    </footer>
+  </div>
+
+  <script>
+    // Theme Switcher Synced with main site
+    const toggleBtn = document.getElementById('theme-toggle');
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', () => {
+        const currentTheme = document.documentElement.getAttribute('data-theme');
+        const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+        document.documentElement.setAttribute('data-theme', newTheme);
+        try {
+          localStorage.setItem('theme', newTheme);
+        } catch (e) {}
+      });
+    }
+
+    // Client-side Instant Filter and Search
+    const searchInput = document.getElementById('search-input');
+    const catPills = document.querySelectorAll('.cat-pill');
+    const sections = document.querySelectorAll('.category-section');
+    const noResults = document.getElementById('no-results');
+
+    let currentFilter = 'all';
+
+    function filterResources() {
+      const query = searchInput.value.toLowerCase().trim();
+      let totalVisible = 0;
+
+      sections.forEach(section => {
+        const cat = section.getAttribute('data-category');
+        const matchesCat = currentFilter === 'all' || currentFilter === cat;
+
+        let sectionVisibleCount = 0;
+        const sectionCards = section.querySelectorAll('.resource-card');
+
+        sectionCards.forEach(card => {
+          const text = card.textContent.toLowerCase();
+          const matchesSearch = !query || text.includes(query);
+
+          if (matchesCat && matchesSearch) {
+            card.style.display = 'flex';
+            sectionVisibleCount++;
+            totalVisible++;
+          } else {
+            card.style.display = 'none';
+          }
+        });
+
+        // Hide empty sections
+        if (sectionVisibleCount > 0) {
+          section.style.display = 'block';
+          const countEl = section.querySelector('.category-count');
+          if (countEl) {
+            countEl.textContent = query 
+              ? (sectionVisibleCount + ' match' + (sectionVisibleCount === 1 ? '' : 'es'))
+              : (sectionCards.length + ' resources');
+          }
+        } else {
+          section.style.display = 'none';
+        }
+      });
+
+      if (noResults) {
+        noResults.style.display = totalVisible === 0 ? 'block' : 'none';
+      }
+    }
+
+    if (searchInput) {
+      searchInput.addEventListener('input', filterResources);
+
+      // Keyboard Shortcut '/' to focus search
+      window.addEventListener('keydown', (e) => {
+        if (e.key === '/' && document.activeElement !== searchInput) {
+          e.preventDefault();
+          searchInput.focus();
+          searchInput.select();
+        } else if (e.key === 'Escape' && document.activeElement === searchInput) {
+          searchInput.value = '';
+          filterResources();
+          searchInput.blur();
+        }
+      });
+    }
+
+    catPills.forEach(pill => {
+      pill.addEventListener('click', () => {
+        catPills.forEach(p => p.classList.remove('active'));
+        pill.classList.add('active');
+        currentFilter = pill.getAttribute('data-filter');
+        filterResources();
+      });
+    });
+  </script>
+</body>
+</html>
