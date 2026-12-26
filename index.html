@@ -10,342 +10,91 @@
     />
     <link rel="canonical" href="https://diwashmainali.com.np" />
     <link rel="icon" href="favicon.ico" />
-    <script>
-      document.documentElement.className = "dark";
-      try {
-        if (localStorage.theme === "light")
-          document.documentElement.className = "";
-      } catch {}
-    </script>
     <link rel="stylesheet" href="css/style.css" />
     <script defer src="scripts/contributions.js"></script>
     <script defer src="scripts/main.js"></script>
     <script type="module" src="scripts/range.js"></script>
   </head>
   <body id="top">
-    <div class="intro" hidden>
-      <div class="panels" aria-hidden="true"><i></i><i></i><i></i></div>
-      <strong>DIWASH MAINALI</strong><button>Skip intro ↗</button>
-    </div>
     <header>
-      <canvas aria-hidden="true"></canvas>
-      <div class="bar">
-        <a class="brand" href="#top"
-          ><svg viewBox="0 0 48 34" fill="currentColor" aria-hidden="true">
-            <path
-              d="M0 31 18 2l6 10-4 6-2-4L8 31zm14 0L32 2l16 29H30l-4-7h10l-4-8-10 15z"
-            /></svg
-          >Kamiyo</a
-        >
-        <nav id="nav">
-          <a href="#products">Projects</a><a href="#research">Research</a
-          ><a href="#datasets">Datasets</a><a href="#activity">Activity</a
-          ><a href="library.html">Library</a>
-        </nav>
-        <div class="tools">
-          <button id="theme" aria-label="Toggle light and dark theme">
-            <svg viewBox="0 0 24 24">
-              <circle cx="12" cy="12" r="4" />
-              <path
-                d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"
-              />
-            </svg>
-          </button>
-          <a class="github" href="https://github.com/mainali123"
-            ><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-              <path
-                d="M12 1a11 11 0 0 0-3.48 21.44c.55.1.75-.24.75-.53v-2.05c-3.06.66-3.7-1.3-3.7-1.3-.5-1.27-1.22-1.61-1.22-1.61-1-.69.08-.67.08-.67 1.1.08 1.68 1.13 1.68 1.13.98 1.68 2.57 1.2 3.2.92.1-.71.38-1.2.7-1.47-2.44-.28-5-1.22-5-5.44 0-1.2.42-2.18 1.13-2.95-.12-.28-.49-1.4.1-2.91 0 0 .93-.3 3.03 1.13a10.5 10.5 0 0 1 5.5 0c2.1-1.43 3.03-1.13 3.03-1.13.59 1.51.22 2.63.1 2.91a4.23 4.23 0 0 1 1.13 2.95c0 4.23-2.57 5.16-5.02 5.43.4.34.75 1.01.75 2.04v3.02c0 .29.2.64.76.53A11 11 0 0 0 12 1Z"
-              /></svg
-            >GitHub</a
-          >
-          <button
-            id="menu"
-            aria-controls="nav"
-            aria-expanded="false"
-            aria-label="Menu"
-          >
-            ☰
-          </button>
-        </div>
-      </div>
-      <div class="copy">
-        <h1>Diwash Mainali</h1>
-        <p>
-          I build software and research Nepal’s cities<br />
-          and the language of Nepali news.
-        </p>
-        <div class="actions">
-          <a href="#products">Selected projects <span>↓</span></a
-          ><a href="#research">Research</a>
-        </div>
-      </div>
-      <div class="base">
-        <button id="replay"><span>▷</span> Replay intro</button
-        ><button id="motion" hidden>Ⅱ</button>
-      </div>
+      <a href="#top" class="mark" aria-label="Diwash Mainali home"
+        ><svg width="58" height="34" viewBox="0 0 58 34" aria-hidden="true">
+          <path
+            d="M3 30V4h9a13 13 0 0 1 0 26H3Zm23 0V4l14 20L54 4v26"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="5"
+            stroke-linejoin="bevel"
+          /></svg
+      ></a>
+      <nav aria-label="Main">
+        <a href="#products">Projects</a><a href="#research">Research</a
+        ><a href="#datasets">Datasets</a><a href="#activity">Activity</a
+        ><a href="library.html">Library</a>
+      </nav>
     </header>
-    <main class="container">
-      <section id="products" class="section">
-        <div class="section-head">
-          <div>
-            <h2>Selected projects</h2>
+    <main>
+      <div class="hero">
+        <div class="bio">
+          <h1>Diwash Mainali</h1>
+          <p>
+            I’m a software engineer and independent researcher. I build tools
+            for readers and study Nepal’s cities and the language of Nepali
+            news.
+          </p>
+          <div class="profiles">
+            <a href="https://github.com/mainali123">GitHub</a
+            ><a href="https://orcid.org/0009-0000-4712-1641">ORCID</a
+            ><a href="https://www.linkedin.com/in/diwash-mainali/">LinkedIn</a>
           </div>
-          <span class="mono-badge" id="stack-status" role="status"
-            >4 projects</span
-          >
         </div>
-
-        <div
-          class="stack-filter"
-          role="group"
-          aria-label="Filter projects by technology"
-        >
-          <button type="button" class="stack-chip is-active" data-stack="all">
-            All
-          </button>
-          <button type="button" class="stack-chip" data-stack="Go">Go</button>
-          <button type="button" class="stack-chip" data-stack="TypeScript">
-            TypeScript
-          </button>
-          <button type="button" class="stack-chip" data-stack="Next.js">
-            Next.js
-          </button>
-          <button type="button" class="stack-chip" data-stack="Python">
-            Python
-          </button>
-          <button type="button" class="stack-chip" data-stack="PostgreSQL">
-            PostgreSQL
-          </button>
-          <button type="button" class="stack-chip" data-stack="Docker">
-            Docker
-          </button>
-          <button type="button" class="stack-chip" data-stack="Android">
-            Android
-          </button>
-        </div>
-
-        <div class="cards-grid">
-          <article
-            class="md-card project-card"
-            data-stacks="TypeScript,Next.js,Go,Python,Docker"
+        <div id="city" aria-hidden="true"></div>
+      </div>
+      <section id="products">
+        <h2>Projects</h2>
+        <div class="work">
+          <a href="https://misinfonepal.com/"
+            ><strong>MisinfoNepal</strong
+            ><span
+              >Search and fact-check news coverage across Nepali media.</span
+            ></a
           >
-            <a
-              class="cover"
-              href="https://misinfonepal.com/"
-              aria-label="Open misinfonepal"
-              ><img
-                src="images/projects/misinfonepal.svg"
-                alt=""
-                loading="lazy"
-                width="800"
-                height="400"
-            /></a>
-            <h3><a href="https://misinfonepal.com/">MisinfoNepal</a></h3>
-            <p>
-              Breaking news, media intelligence, and fact-checking for Nepal. A
-              Prefect pipeline analyzes coverage, Meilisearch indexes it, and
-              Anubis screens bots.
-            </p>
-            <div class="card-stack">
-              <button type="button" class="stack-chip" data-stack="TypeScript">
-                TypeScript
-              </button>
-              <button type="button" class="stack-chip" data-stack="Next.js">
-                Next.js
-              </button>
-              <button type="button" class="stack-chip" data-stack="Go">
-                Go API
-              </button>
-              <button type="button" class="stack-chip" data-stack="Python">
-                Prefect
-              </button>
-              <button type="button" class="stack-chip" data-stack="Docker">
-                Docker
-              </button>
-            </div>
-          </article>
-
-          <article class="md-card project-card" data-stacks="Android,Go,Docker">
-            <a
-              class="cover"
-              href="https://play.google.com/store/apps/details?id=com.misinfonepal"
-              aria-label="Open nepalnews"
-              ><img
-                src="images/projects/nepalnews.svg"
-                alt=""
-                loading="lazy"
-                width="800"
-                height="400"
-            /></a>
-            <h3>
-              <a
-                href="https://play.google.com/store/apps/details?id=com.misinfonepal"
-                >Nepal News</a
-              >
-            </h3>
-            <p>
-              Published Android app for MisinfoNepal delivering aggregated news
-              and media analysis to mobile readers through a dedicated Go mobile
-              gateway.
-            </p>
-            <div class="card-stack">
-              <button type="button" class="stack-chip" data-stack="Android">
-                Android
-              </button>
-              <button type="button" class="stack-chip" data-stack="Go">
-                Go Gateway
-              </button>
-              <button type="button" class="stack-chip" data-stack="Docker">
-                Docker
-              </button>
-            </div>
-          </article>
-
-          <article
-            class="md-card project-card"
-            data-stacks="Go,TypeScript,Next.js,PostgreSQL,Docker"
+          <a href="https://pustakalaya.biz/"
+            ><strong>Pustakalaya</strong
+            ><span
+              >A reading desk for annotating books, reviewing vocabulary and
+              organizing citations.</span
+            ></a
           >
-            <a
-              class="cover"
-              href="https://pustakalaya.biz/"
-              aria-label="Open pustakalaya"
-              ><img
-                src="images/projects/pustakalaya.svg"
-                alt=""
-                loading="lazy"
-                width="800"
-                height="400"
-            /></a>
-            <h3><a href="https://pustakalaya.biz/">Pustakalaya</a></h3>
-            <p>
-              Digital reading and research workspace for books and papers.
-              Highlight or write in the margins, review vocabulary with spaced
-              repetition, and organize citations.
-            </p>
-            <div class="card-stack">
-              <button type="button" class="stack-chip" data-stack="Go">
-                Go 1.26
-              </button>
-              <button type="button" class="stack-chip" data-stack="Next.js">
-                Next.js 16
-              </button>
-              <button type="button" class="stack-chip" data-stack="TypeScript">
-                TypeScript
-              </button>
-              <button type="button" class="stack-chip" data-stack="PostgreSQL">
-                PostgreSQL 18
-              </button>
-              <button type="button" class="stack-chip" data-stack="Docker">
-                Garage S3 · Caddy
-              </button>
-            </div>
-          </article>
-
-          <article class="md-card project-card" data-stacks="Go,Docker">
-            <a
-              class="cover"
-              href="https://enigmasecurity.biz/"
-              aria-label="Open enigma"
-              ><img
-                src="images/projects/enigma.svg"
-                alt=""
-                loading="lazy"
-                width="800"
-                height="400"
-            /></a>
-            <h3>
-              <a href="https://enigmasecurity.biz/">Enigma</a>
-            </h3>
-            <p>
-              Self-hosted web and bot protection platform: an edge reverse proxy
-              that challenges suspicious traffic paired with an analytics and
-              blocklist dashboard.
-            </p>
-            <div class="card-stack">
-              <button type="button" class="stack-chip" data-stack="Go">
-                Go
-              </button>
-              <button type="button" class="stack-chip" data-stack="Docker">
-                Docker
-              </button>
-            </div>
-          </article>
+          <a
+            href="https://play.google.com/store/apps/details?id=com.misinfonepal"
+            ><strong>Nepal News</strong
+            ><span
+              >An Android app for reading and comparing Nepali news
+              reports.</span
+            ></a
+          >
+          <a href="https://enigmasecurity.biz/"
+            ><strong>Enigma</strong
+            ><span
+              >A self-hosted proxy that screens bot traffic before it reaches a
+              website.</span
+            ></a
+          >
         </div>
       </section>
-
-      <details id="logs" class="section">
-        <summary>Service simulator</summary>
-        <div class="section-head">
-          <div>
-            <p class="section-sub">
-              Sample events from the services behind these projects.
-            </p>
-          </div>
-          <div class="log-controls">
-            <button
-              type="button"
-              class="stack-chip is-active"
-              data-log-filter="all"
-            >
-              All
-            </button>
-            <button type="button" class="stack-chip" data-log-filter="EDGE">
-              EDGE
-            </button>
-            <button type="button" class="stack-chip" data-log-filter="API">
-              API
-            </button>
-            <button type="button" class="stack-chip" data-log-filter="PIPE">
-              PIPE
-            </button>
-            <button
-              type="button"
-              class="mono-badge badge-link"
-              id="log-toggle"
-              aria-pressed="false"
-            >
-              Pause
-            </button>
-          </div>
-        </div>
-
-        <div class="md-card log-terminal">
-          <div class="log-bar">
-            <span class="log-dots" aria-hidden="true"
-              ><i></i><i></i><i></i
-            ></span>
-            <span class="log-title">diwash@homelab ~ journalctl -f</span>
-            <span class="log-live" id="log-live-badge">LIVE</span>
-          </div>
-          <div
-            class="log-stream"
-            id="log-stream"
-            role="log"
-            aria-live="polite"
-          ></div>
-        </div>
-      </details>
-
       <section id="research" class="section">
         <div class="section-head">
           <div>
-            <h2>Research &amp; publications</h2>
-            <p class="section-sub">
-              Independent computational research on urban morphology and
-              low-resource Nepali NLP.
-            </p>
+            <h2>Research</h2>
           </div>
-          <a
-            class="mono-badge badge-link"
-            href="https://orcid.org/0009-0000-4712-1641"
-            >ORCID 0009-0000-4712-1641</a
-          >
+          <a href="https://orcid.org/0009-0000-4712-1641">ORCID</a>
         </div>
 
         <div class="stack-list">
-          <article class="md-card research-row">
+          <article>
             <div class="research-meta">
-              <span class="mono-tag tag-yellow">Preprint · Nov 2026</span>
+              <span>Preprint · Nov 2026</span>
             </div>
             <div class="research-body">
               <h3>
@@ -353,9 +102,9 @@
                 Boundaries Across 12 Million Nepali Buildings
               </h3>
               <p>
-                Audits Nepal’s 2015–2017 administrative restructuring using
-                lattice percolation on a 50-meter grid across 12.16 million
-                building footprints and all 753 local governments.
+                Do municipal boundaries match where people build? I compared
+                12.16 million building footprints across all 753 local
+                governments in Nepal.
               </p>
               <a
                 class="doi-link"
@@ -365,9 +114,9 @@
             </div>
           </article>
 
-          <article class="md-card research-row">
+          <article>
             <div class="research-meta">
-              <span class="mono-tag tag-blue">Preprint · Mar 2026</span>
+              <span>Preprint · Mar 2026</span>
               <span class="coauthor">With Utsav Mainali</span>
             </div>
             <div class="research-body">
@@ -376,9 +125,8 @@
                 Analysis of Nepali News (2010–2025)
               </h3>
               <p>
-                109,704 unique articles (~14.3M tokens) spanning 15 years for
-                low-resource Nepali NLP, validated with Zipf’s and Heaps’ laws
-                and diachronic event analysis.
+                We traced how language changed across 109,704 Nepali news
+                articles over 15 years.
               </p>
               <a
                 class="doi-link"
@@ -394,18 +142,13 @@
         <div class="section-head">
           <div>
             <h2>Open datasets</h2>
-            <p class="section-sub">
-              Public research corpora and geospatial releases archived on
-              Harvard Dataverse and Zenodo.
-            </p>
           </div>
-          <span class="mono-badge">4 releases</span>
         </div>
 
-        <div class="cards-grid">
-          <article class="md-card dataset-card">
+        <div class="releases">
+          <article>
             <div class="card-top">
-              <span class="mono-tag tag-blue">Harvard Dataverse</span>
+              <span>Harvard Dataverse</span>
               <span class="card-meta">Geospatial · 2026</span>
             </div>
             <h3>
@@ -424,9 +167,9 @@
             >
           </article>
 
-          <article class="md-card dataset-card">
+          <article>
             <div class="card-top">
-              <span class="mono-tag tag-blue">Harvard Dataverse</span>
+              <span>Harvard Dataverse</span>
               <span class="card-meta">Legal NLP</span>
             </div>
             <h3>
@@ -445,9 +188,9 @@
             >
           </article>
 
-          <article class="md-card dataset-card">
+          <article>
             <div class="card-top">
-              <span class="mono-tag tag-teal">Zenodo</span>
+              <span>Zenodo</span>
               <span class="card-meta">Media · 2012–2025</span>
             </div>
             <h3>
@@ -464,9 +207,9 @@
             >
           </article>
 
-          <article class="md-card dataset-card">
+          <article>
             <div class="card-top">
-              <span class="mono-tag tag-teal">Zenodo</span>
+              <span>Zenodo</span>
               <span class="card-meta">Corpus Metadata</span>
             </div>
             <h3>Ekantipur-15Y Metadata</h3>
@@ -484,23 +227,15 @@
       <section id="activity" class="section">
         <div class="section-head">
           <div>
-            <h2>GitHub contributions</h2>
-            <p class="section-sub">
-              53-week commit and repository activity across public and private
-              work.
-            </p>
+            <h2>GitHub activity</h2>
           </div>
           <div class="contrib-pills">
-            <span class="mono-badge"
-              ><strong id="contrib-total">1,485</strong> contributions</span
-            >
-            <span class="mono-badge"
-              ><strong id="contrib-repos">79</strong> repos</span
-            >
+            <span><strong id="contrib-total">1,485</strong> contributions</span>
+            <span><strong id="contrib-repos">79</strong> repos</span>
           </div>
         </div>
 
-        <div class="md-card contrib-card">
+        <div>
           <div class="contrib-scroll">
             <div class="contrib-months" aria-hidden="true"></div>
             <div
@@ -527,28 +262,14 @@
 
     <footer class="site-footer">
       <div class="container socials">
-        <a class="btn btn-primary" href="https://github.com/mainali123"
-          >GitHub</a
-        >
-        <a
-          class="btn btn-secondary"
-          href="https://orcid.org/0009-0000-4712-1641"
-          >ORCID</a
-        >
-        <a
-          class="btn btn-ghost"
-          href="https://play.google.com/store/apps/details?id=com.misinfonepal"
+        <a href="https://github.com/mainali123">GitHub</a>
+        <a href="https://orcid.org/0009-0000-4712-1641">ORCID</a>
+        <a href="https://play.google.com/store/apps/details?id=com.misinfonepal"
           >Google Play</a
         >
-        <a
-          class="btn btn-ghost"
-          href="https://www.linkedin.com/in/diwash-mainali/"
-          >LinkedIn</a
-        >
-        <a class="btn btn-ghost" href="https://x.com/Kamiyo_Kamiyo">X</a>
-        <a class="btn btn-ghost" href="https://diwashmainali.hashnode.dev/"
-          >Hashnode</a
-        >
+        <a href="https://www.linkedin.com/in/diwash-mainali/">LinkedIn</a>
+        <a href="https://x.com/Kamiyo_Kamiyo">X</a>
+        <a href="https://diwashmainali.hashnode.dev/">Hashnode</a>
         <a href="library.html">Library</a>
       </div>
       <div class="container footer-inner">

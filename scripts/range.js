@@ -1,321 +1,252 @@
-import { PerspectiveCamera, Vector3, Matrix4 } from "./three.min.js";
-const canvas = document.querySelector("header canvas"),
-  ctx = canvas.getContext("2d");
-const motion = document.querySelector("#motion"),
-  reduce = matchMedia("(prefers-reduced-motion: reduce)");
-const header = canvas.parentElement;
-const copy = header.querySelector(".copy");
-const camera = new PerspectiveCamera(60, 1, 0.1, 100);
-const projection = new Matrix4();
-const point = new Vector3();
-const horizon = document.createElement("div");
-horizon.className = "horizon";
-canvas.after(horizon);
-let w,
-  h,
-  scale,
-  stars,
-  layers = [],
-  paused = reduce.matches,
-  visible = true,
-  frame,
-  offset = 0,
-  tilt = 0,
-  target = 0,
-  pitch = 0,
-  previous = 0,
-  elapsed = 0,
-  progress = 0;
-const depth = [9, 5.2, 3.3];
-const focal = Math.sqrt(3) / 2;
-const { sin, abs } = Math;
-let seed;
-function random() {
-  seed = (seed * 16807) % 2147483647;
-  return seed / 2147483647;
-}
-// Integer hash keeps the surface deterministic without trigonometry per vertex.
-function val(i, j) {
-  let n = Math.imul(i, 374761393) + Math.imul(j, 668265263);
-  n = Math.imul(n ^ (n >>> 13), 1274126177);
-  return ((n ^ (n >>> 16)) >>> 0) / 4294967296;
-}
-function noise(x, z) {
-  const a = Math.floor(x),
-    b = Math.floor(z),
-    u = x - a,
-    v = z - b;
+import { Vector3, Matrix4 } from "./three.min.js";
 
-  return (
-    (1 - v) * ((1 - u) * val(a, b) + u * val(a + 1, b)) +
-    v * ((1 - u) * val(a, b + 1) + u * val(a + 1, b + 1))
-  );
-}
-// Project each ridge once and retain the illuminated contour lines for parallax.
-let generation = 0;
-async function ridge(layer, version) {
-  let start = performance.now();
-  const sheet = document.createElement("canvas");
-  sheet.className = "ridge";
-  sheet.setAttribute("aria-hidden", "true");
-  sheet.width = (w + 80) * scale;
-  sheet.height = h * 0.58 * scale;
-  const c = sheet.getContext("2d");
-  c.scale(scale, scale);
-  c.translate(40, -h * 0.42);
-  const camera = new PerspectiveCamera(60, w / h, 0.1, 50);
-  const projection = new Matrix4().multiplyMatrices(
-    camera.projectionMatrix,
-    camera.matrixWorldInverse,
-  );
-  const point = new Vector3(),
-    cols = Math.min(950, Math.ceil(w / 1.8) + 60),
-    rows = layer === 1 ? 108 : 48;
-  const peak = (x, p, width) => Math.max(0, 1 - abs(x - p) / width);
-  for (let j = 0; j < rows; j++) {
-    if (performance.now() - start > 6) {
-      if (globalThis.scheduler?.yield) await scheduler.yield();
-      else await new Promise((resolve) => setTimeout(resolve, 0));
-      if (version !== generation) return null;
-      start = performance.now();
-    }
-    const depth = j / rows,
-      distance = 6 - depth * 2.2;
-    const dots = [];
-    c.beginPath();
-    for (let i = 0; i <= cols; i++) {
-      const x = (i / cols - 0.5) * 1.24;
-      const t = (x * 6) / distance,
-        z = depth * 3 + layer * 8;
-      let rough = 0;
-      for (let f = 6; f < 500; f *= 2)
-        rough += (noise(t * f, z * f * 0.12) - 0.5) * Math.pow(6 / f, 0.78);
-      const height = [
-        0.13 * peak(t, -0.27, 0.24) + 0.11 * peak(t, 0.2, 0.24) + 0.055 * rough,
-        0.265 * peak(t, -0.39, 0.33) +
-          0.295 * peak(t, 0.36, 0.29) +
-          0.105 * peak(t, 0.15, 0.18) +
-          0.095 * rough,
-        0.12 * peak(t, -0.27, 0.4) + 0.18 * peak(t, 0.48, 0.45) + 0.09 * rough,
-      ][layer];
-      const y = 0.3 + layer * 0.066 - height + depth * 0.14;
-      point
-        .set(((x * 6 * w) / h) * 1.1547, -y * 6 * 1.1547, -distance)
-        .applyMatrix4(projection);
-      const px = ((point.x + 1) * w) / 2,
-        py = ((1 - point.y) * h) / 2;
-      if (i === 0) c.moveTo(px, py);
-      else c.lineTo(px, py);
-      dots.push([px, py]);
-    }
-    c.lineTo(w + 80, h * 2);
-    c.lineTo(-80, h * 2);
+// A small axonometric study of a temple square. Coordinates are in model units.
+const city = document.querySelector("#city");
+const canvas = document.createElement("canvas");
+canvas.style.cssText = "width:100%;height:100%;display:block";
+city.append(canvas);
+const c = canvas.getContext("2d");
+const ink = "#214b9c",
+  paper = "#faf9f5",
+  shade = "#d9e3f4";
+const matrix = new Matrix4(),
+  point = new Vector3();
+const project = ([x, y, z]) => {
+  point.set(x, y, z).applyMatrix4(matrix);
+  return [point.x, point.y];
+};
+function path(vertices, fill = null, width = 0.85) {
+  c.beginPath();
+  for (const v of vertices) c.lineTo(...project(v));
+  if (fill) {
     c.closePath();
-    c.fillStyle = ["#42291d", "#170f0e", "#0b0b0e"][layer];
+    c.fillStyle = fill;
     c.fill();
-    c.strokeStyle =
-      "rgba(255,163,75," + (layer === 1 ? 0.47 : 0.31) * (1 - depth) + ")";
-    c.lineWidth = 0.7;
-    c.stroke();
-    for (const [x, y] of dots) {
-      if (random() < 0.52) continue;
-      c.fillStyle = "#ffcc83";
-      c.globalAlpha = random() * (1 - depth);
-      const r = random() * 1.8;
-      c.fillRect(x, y, r, r);
+  }
+  c.lineWidth = width;
+  c.stroke();
+}
+function ring(x, y, z, w, d = w) {
+  return [
+    [x - w, y, z - d],
+    [x + w, y, z - d],
+    [x + w, y, z + d],
+    [x - w, y, z + d],
+  ];
+}
+function walls(bottom, top, front = paper, side = shade) {
+  for (const i of [1, 2])
+    path(
+      [bottom[i], bottom[i + 1], top[i + 1], top[i]],
+      i === 1 ? side : front,
+    );
+}
+function box(x, y, z, w, d, h, front = paper, side = shade) {
+  const top = ring(x, y + h, z, w, d);
+  walls(ring(x, y, z, w, d), top, front, side);
+  path(top, paper);
+}
+function windows(x, y, z, w, d, n) {
+  for (const side of [false, true]) {
+    const half = side ? d : w;
+    const count = side ? Math.max(2, Math.round((n * d) / w)) : n;
+    const at = (u, v) => (side ? [x + w, y + v, z + u] : [x + u, y + v, z + d]);
+    for (let i = 0; i < count; i++) {
+      const mid = ((2 * i + 1) * half) / count - half,
+        s = (half / count) * 0.53;
+      path(
+        [at(mid - s, 0), at(mid + s, 0), at(mid + s, 8), at(mid - s, 8)],
+        side ? ink : shade,
+        0.65,
+      );
+      path([at(mid, 0), at(mid, 8)], null, 0.65);
+      path([at(mid - s, 5), at(mid + s, 5)], null, 0.65);
     }
-    c.globalAlpha = 1;
   }
-  return sheet;
 }
-async function setup() {
-  const width = canvas.clientWidth,
-    height = canvas.clientHeight;
-  if (!width || !height || (width === w && height === h)) return;
-  w = width;
-  h = height;
-  seed = 143;
-  scale = Math.min(devicePixelRatio, 2, Math.sqrt(2400000 / (w * h)));
-  const skyScale = Math.min(scale, 1.25);
-  canvas.width = w * skyScale;
-  canvas.height = h * skyScale;
-  ctx.setTransform(skyScale, 0, 0, skyScale, 0, 0);
-  camera.aspect = w / h;
-  camera.updateProjectionMatrix();
-  stars = Array.from(
-    { length: Math.min(440, Math.round((w * h) / 3250)) },
-    () => {
-      const z = 2.4 + random() * 11;
-      return {
-        x: ((random() - 0.5) * camera.aspect * z) / focal,
-        y: ((0.5 - random() * 0.84) * z) / focal,
-        z: -z,
-        r: random() ** 4 * 0.97 + 0.28,
-        phase: random() * 6.28,
-      };
-    },
+function house(x, z, w, d, n) {
+  box(x, 0, z, w, d, 16 * n);
+  for (let i = 0; i < n; i++) {
+    windows(x, i * 16 + 3, z, w, d, Math.round(w / 5));
+    box(x, i * 16 + 14, z, w + 1, d + 1, 1);
+  }
+  const y = n * 16;
+  box(x, y, z, w + 2, d + 2, 2);
+  box(x - w * 0.32, y + 2, z - d * 0.4, w * 0.48, d * 0.4, 9);
+  box(x - w * 0.32, y + 11, z - d * 0.4, w * 0.48 + 1, d * 0.4 + 1, 1);
+  box(x + w * 0.5, y + 2, z + d * 0.28, 4, 4, 7, ink, ink);
+  path(
+    [
+      [x, y + 2, z],
+      [x, y + 25, z],
+    ],
+    null,
+    0.7,
   );
-  const version = ++generation;
-  const next = [];
-  for (let i = 0; i < depth.length; i++) {
-    const layer = await ridge(i, version);
-    if (!layer || version !== generation) return;
-    next.push(layer);
-  }
-  layers.forEach((layer) => layer.remove());
-  layers = next;
-  horizon.after(...layers);
-  dispatchEvent(new Event("terrainready"));
-  render(0);
 }
-let dark = document.documentElement.classList.contains("dark");
-function render(dt) {
-  const follow = 1 - Math.exp(-dt / 120);
-  offset += (target - offset) * follow;
-  tilt += (pitch - tilt) * follow;
-  progress = paused ? 0 : Math.min(1, Math.max(0, scrollY / h));
-  const travel = progress * (2 - progress);
-  // A short push through the valley. Each painted plane stays anchored at its base.
-  camera.position.set(
-    offset * Math.min(0.082, 125 / h),
-    tilt * 0.036,
-    -travel * 1.25,
+function roof(y, w, t, h) {
+  const outer = ring(0, y, 0, w),
+    inner = ring(0, y + h, 0, t);
+  const middle = ring(0, y + h * 0.23, 0, w * 0.64 + t * 0.36);
+  for (const p of outer) p[1] += 3;
+  walls(ring(0, y - 1, 0, w), outer, ink, ink);
+  walls(outer, middle);
+  walls(middle, inner);
+  const mix = (a, b, f) => a.map((v, i) => v + (b[i] - v) * f);
+  for (const side of [1, 2]) {
+    for (let i = 1; i < w * 0.8; i++) {
+      const f = i / (w * 0.8),
+        line = [outer, middle, inner].map((r) => mix(r[side], r[side + 1], f));
+      path(line, null, side === 1 ? 0.95 : 0.52);
+    }
+  }
+  path(inner, paper);
+}
+function temple() {
+  for (let i = 0; i < 7; i++) box(0, i * 4, 0, 55 - i * 4, 55 - i * 4, 4);
+  let y = 28;
+  for (const [w, h, b, t] of [
+    [27, 33, 44, 23],
+    [21, 25, 36, 17],
+    [15, 21, 28, 11],
+    [10, 16, 21, 2],
+  ]) {
+    box(0, y, 0, w, w, h, shade, ink);
+    windows(0, y + 5, 0, w, w, Math.ceil(w / 4));
+    for (let i = -w; i <= w; i += w / 2) {
+      box(i, y, w + 2, 1, 1, h);
+      path(
+        [
+          [i, y + h - 11, w + 2],
+          [i, y + h, w + 11],
+        ],
+        null,
+        1.8,
+      );
+      path(
+        [
+          [w, y + h - 11, i],
+          [w + 11, y + h, i],
+        ],
+        null,
+        1.8,
+      );
+    }
+    box(0, y + h - 4, 0, w + 4, w + 4, 2);
+    y += h;
+    roof(y, b, t, 18);
+    y += 18;
+  }
+  for (let j = 0; j < 5; j++)
+    box(0, y + j * 3, 0, 4 - j * 0.65, 4 - j * 0.65, 2);
+  path(
+    [
+      [0, y + 12, 0],
+      [0, y + 30, 0],
+      [1, y + 12, 0],
+    ],
+    ink,
   );
-  camera.updateMatrixWorld();
-  projection.multiplyMatrices(
-    camera.projectionMatrix,
-    camera.matrixWorldInverse,
+}
+const blocks = [
+  [-125, -18, 22, 18, 3],
+  [-86, -51, 16, 20, 4],
+  [-46, -87, 20, 14, 3],
+  [0, -92, 19, 17, 3],
+  [45, -83, 20, 18, 4],
+  [83, -58, 15, 17, 3],
+  [119, -34, 17, 19, 3],
+  [-119, 25, 17, 20, 2],
+  [-82, 9, 18, 19, 3],
+  [68, -22, 11, 12, 2],
+  [107, 9, 22, 17, 3],
+  [149, 10, 16, 17, 2],
+  [-72, 54, 20, 17, 2],
+  [129, 55, 17, 15, 2],
+];
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+let angle = 0,
+  target = 0,
+  frame = 0,
+  visible = true;
+function draw() {
+  frame = 0;
+  if (!visible) return;
+  angle += 0.16 * (target - angle);
+  const yaw = 0.56 + angle;
+  const a = Math.cos(yaw),
+    b = Math.sin(yaw);
+  matrix.set(a, 0, -b, 0, b * 0.39, -0.92, a * 0.39, 0, 0, 0, 1, 0, 0, 0, 0, 1);
+  c.setTransform(
+    canvas.width / 420,
+    0,
+    0,
+    canvas.height / 300,
+    canvas.width * 0.52,
+    canvas.height * 0.71,
   );
-  layers.forEach((layer, i) => {
-    const distance = depth[i];
-    point.set(0, 0, -distance).applyMatrix4(projection);
-    const zoom = distance / (distance + camera.position.z);
-    const dx =
-      (point.x * h * camera.aspect) / 2 + sin(elapsed * 0.00034 + i) * 1.8;
-    const dy = (-point.y * h) / 2 + travel * h * (0.21 - 0.045 * i);
-    layer.style.transform =
-      "translate3d(" + dx + "px," + dy + "px,0) scale(" + zoom + ")";
-  });
-  copy.style.transform = "translate3d(0," + progress * h * 0.22 + "px,0)";
-  copy.style.opacity = Math.max(0, 1.25 - progress * 4.5);
-  copy.style.pointerEvents = progress > 0.275 ? "none" : "";
-
-  horizon.style.opacity = travel;
-  horizon.style.transform = "translate3d(0," + -travel * h * 0.06 + "px,0)";
-  ctx.clearRect(0, 0, w, h);
-  ctx.fillStyle = dark ? "#ffe0b4" : "#975315";
-  for (const star of stars) {
-    point
-      .set(star.x, star.y + sin(elapsed * 0.00045 + star.phase) * 0.02, star.z)
-      .applyMatrix4(projection);
-    const x = ((point.x + 1) * w) / 2,
-      y = ((1 - point.y) * h) / 2 + progress * h * 0.34;
-    if (x < 0 || x > w || y > h || y < 0) continue;
-    const radius = (star.r * star.z) / (star.z - camera.position.z);
-    ctx.globalAlpha = 0.48 + 0.32 * sin(star.phase + elapsed * 0.001);
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, Math.PI * 2);
-    ctx.fill();
+  c.clearRect(-230, -230, 460, 340);
+  c.strokeStyle = ink;
+  c.lineJoin = "round";
+  for (let j = -8; j <= 8; j++) {
+    const l = 160 - Math.abs(j) * 10;
+    path(
+      [
+        [-l, 0, j * 12],
+        [l, 0, j * 12],
+      ],
+      null,
+      0.32,
+    );
+    path(
+      [
+        [j * 14, 0, -l * 0.69],
+        [j * 14, 0, l * 0.69],
+      ],
+      null,
+      0.32,
+    );
   }
-  ctx.globalAlpha = 1;
-  if (travel > 0.01) sunrise(travel);
+  const order = blocks.map((row) => [row[0] * b + row[1] * a, row]);
+  order.push([0, null]);
+  for (const [, row] of order.sort(([x], [y]) => x - y))
+    row ? house(...row) : temple();
+  if (Math.abs(target - angle) > 0.0007) schedule();
 }
-// The sun rises out of the valley as the camera approaches. Two tilted
-// orbits share its center, with ascending nodes at different angles.
-function sunrise(travel) {
-  const cx = w / 2 - offset * 6,
-    cy = h * (0.88 - 0.28 * travel);
-  const radius = Math.min(w * 0.068, h * 0.057) * (0.65 + travel * 0.35);
-  ctx.save();
-  ctx.translate(cx, cy);
-  ctx.globalAlpha = Math.min(1, travel * 1.6);
-  const sun = ctx.createLinearGradient(0, -radius, 0, radius);
-  sun.addColorStop(0, dark ? "#fff3c5" : "#ea973b");
-  sun.addColorStop(1, dark ? "#ff9b42" : "#c45322");
-  ctx.fillStyle = sun;
-  ctx.beginPath();
-  ctx.arc(0, 0, radius, 0, Math.PI * 2);
-  ctx.fill();
-  for (const direction of [-1, 1]) {
-    const angle = direction * (0.26 + travel * 0.32);
-    const major = radius * (direction === 1 ? 3.6 : 2.7);
-    const minor = major * 0.23;
-    ctx.save();
-    ctx.rotate(angle);
-    ctx.beginPath();
-    ctx.ellipse(0, 0, major, minor, 0, 0, Math.PI * 2);
-    ctx.strokeStyle = dark ? "#ffc17a70" : "#98420070";
-    ctx.lineWidth = 0.8;
-    ctx.stroke();
-    const phase = direction * (elapsed * 0.0004 + travel * 4);
-    ctx.beginPath();
-    ctx.arc(Math.cos(phase) * major, sin(phase) * minor, 2.3, 0, Math.PI * 2);
-    ctx.fillStyle = dark ? "#ffe7a3" : "#ad5613";
-    ctx.fill();
-    ctx.restore();
-  }
-  ctx.restore();
+function schedule() {
+  if (!frame && visible) frame = requestAnimationFrame(draw);
 }
-function tick(now) {
-  const dt = Math.min(50, now - previous);
-  // Reserve full refresh rate for input. Idle starlight changes slowly.
-  if (
-    dt >= 32 ||
-    Math.abs(target - offset) + Math.abs(pitch - tilt) > 0.003 ||
-    Math.abs(scrollY / h - progress) > 0.0001
-  ) {
-    previous = now;
-    elapsed += dt;
-    render(dt);
-  }
-  frame = requestAnimationFrame(tick);
+let pointer = 0;
+function update() {
+  target = reduced.matches
+    ? 0
+    : pointer * 0.07 + Math.min(1, Math.max(0, scrollY / innerHeight)) * 0.24;
+  schedule();
 }
-function sync() {
-  cancelAnimationFrame(frame);
-  document.documentElement.classList.toggle("motion-off", paused);
-  motion.hidden = false;
-  motion.textContent = paused ? "▷" : "Ⅱ";
-  motion.setAttribute(
-    "aria-label",
-    paused ? "Play animations" : "Pause animations",
-  );
-  if (paused) {
-    target = pitch = offset = tilt = 0;
-  }
-  if (!visible || document.hidden) return;
-  render(0);
-  previous = performance.now();
-  if (!paused) frame = requestAnimationFrame(tick);
-}
-motion.onclick = () => {
-  paused = !paused;
-  sync();
-};
-reduce.onchange = () => {
-  paused = reduce.matches;
-  sync();
-};
-header.addEventListener("pointermove", (e) => {
-  if (paused || e.pointerType === "touch") return;
-  target = (e.clientX / w) * 2 - 1;
-  pitch = ((e.clientY + scrollY) / h) * 2 - 1;
+city.addEventListener("pointermove", (e) => {
+  if (e.pointerType === "touch" || reduced.matches) return;
+  const rect = city.getBoundingClientRect();
+  pointer = (2 * (e.clientX - rect.left)) / rect.width - 1;
+  update();
 });
-header.addEventListener("pointerleave", () => {
-  target = pitch = 0;
+city.addEventListener("pointerleave", () => {
+  pointer = 0;
+  update();
 });
-addEventListener("themechange", () => {
-  dark = document.documentElement.classList.contains("dark");
-  render(0);
-});
-document.addEventListener("visibilitychange", sync);
+reduced.onchange = update;
+addEventListener(
+  "scroll",
+  () => {
+    if (visible && !reduced.matches) update();
+  },
+  { passive: true },
+);
 new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
-  sync();
-}).observe(header);
-let timer;
+  if (visible) update();
+}).observe(city);
 new ResizeObserver(() => {
-  clearTimeout(timer);
-  timer = setTimeout(setup, 140);
-}).observe(header);
-setup();
-sync();
+  canvas.width = Math.round(city.clientWidth * Math.min(2, devicePixelRatio));
+  canvas.height = Math.round((canvas.width * 300) / 420);
+  schedule();
+}).observe(city);
