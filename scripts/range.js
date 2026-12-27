@@ -21,148 +21,71 @@ function start() {
   const scene = new T.Scene(),
     camera = new T.OrthographicCamera(-2.6, 2.6, 1.95, -1.95, 0.1, 40);
   camera.position.z = 10;
-  scene.add(new T.HemisphereLight(0xfffaff, 0x9d98be, 1.6));
-  for (const [x, y, z, intensity] of [
-    [-4, 6, 4, 2.25],
-    [3, 3, -4, 3.5],
-    [5, -2, 3, 0.9],
-  ]) {
-    const lamp = new T.DirectionalLight(0xffffff, intensity);
-    lamp.position.set(x, y, z);
-    scene.add(lamp);
+  // Analytic studio reflections keep the three finishes independent of environment textures.
+  function lacquer(base, edge) {
+    return new T.ShaderMaterial({
+      uniforms: {
+        bodyTint: { value: new T.Color(base) },
+        edgeTint: { value: new T.Color(edge) },
+      },
+      vertexShader: `varying vec3 N;
+        void main(){N=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}`,
+      fragmentShader: `uniform vec3 bodyTint,edgeTint;
+        varying vec3 N;
+        float softbox(float d,float size){return exp(-d*d/size);}
+        void main(){
+          vec3 n=normalize(N),r=reflect(vec3(0.,0.,-1.),n);
+          float rim=pow(1.-abs(n.z),2.);
+          float light=dot(n,normalize(vec3(-.65,.85,.45)))*.5+.5;
+          vec3 dye=mix(bodyTint,edgeTint,smoothstep(-.72,.95,n.x+.58*n.y));
+          vec3 c=dye*(.08+1.18*light*light);
+          c+=dye*softbox(r.y+.55*r.x-.26,.026)*1.4;
+          c+=mix(dye,vec3(1.),.64)*softbox(r.y-.35*r.x-.62,.009)*1.05;
+          c+=edgeTint*softbox(r.y-.23*r.x+.72,.025)*1.1;
+          c+=vec3(.9,.85,1.)*softbox(r.x+.84,.002)*.74;
+          c+=rim*(edgeTint+.38);
+          c=c/(.93+.43*c);
+          gl_FragColor=vec4(c,1.);
+          #include <colorspace_fragment>
+        }`,
+    });
   }
   const models = links.map(() => new T.Group());
-  function piece(group, geo, color, x, y, z) {
-    const mesh = new T.Mesh(
-      geo,
-      new T.MeshStandardMaterial({ color, roughness: 0.27, metalness: 0.16 }),
+  const [knot, fold, orbit] = models;
+  // A closed trefoil, a helicoid of pages, and a vortex of independent rings.
+  knot.add(
+    new T.Mesh(
+      new T.TorusKnotGeometry(1.01, 0.36, 240, 48, 2, 3),
+      lacquer(0x4831fd, 0xff67dc),
+    ),
+  );
+  const leaf = new T.RoundedBoxGeometry(2.36, 0.068, 1.48, 2, 0.033);
+  const gold = lacquer(0xe4490a, 0xffab32);
+  for (let i = 0; i < 25; i++) {
+    const t = i / 24 - 0.5;
+    const page = new T.Mesh(leaf, gold);
+    page.position.y = t * 2.26;
+    page.rotation.y = t * 2.94;
+    fold.add(page);
+  }
+  const ring = new T.TorusGeometry(1.04, 0.066, 16, 96);
+  const glass = lacquer(0x0859ed, 0x35ffdf);
+  for (let i = 0; i < 22; i++) {
+    const theta = (i * Math.PI) / 11;
+    const arc = new T.Mesh(ring, glass);
+    arc.position.set(
+      0.66 * Math.cos(theta),
+      0.66 * Math.sin(theta),
+      0.17 * Math.sin(3 * theta),
     );
-    mesh.position.set(x, y, z);
-    group.add(mesh);
-    return mesh;
-  }
-  function box(g, color, x, y, z, w, h, d, r = 0.035) {
-    return piece(g, new T.RoundedBoxGeometry(w, h, d, 3, r), color, x, y, z);
-  }
-  const [lock, book, news] = models;
-  // Layered shield with a raised bevel and recessed keyhole.
-  function relief(shape, color, scale, z, depth, bevel) {
-    const geo = new T.ExtrudeGeometry(shape, {
-      depth,
-      bevelSize: bevel,
-      bevelThickness: bevel,
-      bevelSegments: 5,
-    });
-    const part = piece(lock, geo, color, 0, 0, z);
-    part.scale.set(scale, scale, 1);
-  }
-  const shield = new T.Shape();
-  shield.moveTo(0, 1.52);
-  shield.lineTo(1.33, 1.02);
-  shield.lineTo(1.33, 0.22);
-  shield.quadraticCurveTo(1.33, -0.98, 0, -1.62);
-  shield.quadraticCurveTo(-1.33, -0.98, -1.33, 0.22);
-  shield.lineTo(-1.33, 1.02);
-  shield.closePath();
-  relief(shield, 0x4923a7, 1, -0.34, 0.4, 0.105);
-  relief(shield, 0xc2aeff, 0.96, 0.1, 0.075, 0.055);
-  relief(shield, 0x6836df, 0.85, 0.2, 0.07, 0.045);
-  const facet = new T.Shape();
-  facet.moveTo(0, 1.52);
-  facet.lineTo(1.33, 1.02);
-  facet.lineTo(1.33, 0.22);
-  facet.quadraticCurveTo(1.33, -0.98, 0, -1.62);
-  facet.closePath();
-  relief(facet, 0x5020bb, 0.85, 0.316, 0.005, 0);
-  const key = new T.Shape();
-  key.absarc(0, 0.27, 0.34, -1.04, Math.PI + 1.04, false);
-  key.lineTo(-0.23, -0.51);
-  key.lineTo(0.23, -0.51);
-  key.closePath();
-  relief(key, 0xdacaff, 1, 0.325, 0.045, 0.037);
-  relief(key, 0x1b103f, 0.95, 0.402, 0.01, 0.008);
-  // A bound volume, with individual curved leaves and a ribbon.
-  for (const side of [-1, 1]) {
-    const half = new T.Group();
-    book.add(half);
-    half.scale.x = side;
-    box(half, 0x166958, 0.85, 0, -0.25, 1.78, 2.55, 0.21, 0.09);
-    for (let j = 0; j < 6; j++) {
-      const s = new T.Shape(),
-        rise = 0.1 + j * 0.038;
-      s.moveTo(0, 0);
-      s.bezierCurveTo(0.44, rise, 0.91, rise, 1.59, rise * 0.52);
-      s.lineTo(1.59, rise * 0.52 - 0.045);
-      s.bezierCurveTo(0.91, rise - 0.045, 0.44, rise - 0.045, 0, -0.045);
-      s.closePath();
-      const leaf = piece(
-        half,
-        new T.ExtrudeGeometry(s, { depth: 2.32, bevelEnabled: false }),
-        j === 5 ? 0xfff5d9 : 0xe3c797,
-        0,
-        1.16,
-        -0.09 + j * 0.06,
-      );
-      leaf.rotation.x = Math.PI / 2;
-    }
-    for (let i = 0; i < 6; i++)
-      box(
-        half,
-        0xc8ae85,
-        0.77,
-        0.56 - i * 0.22,
-        0.44,
-        i === 5 ? 0.72 : 1.02,
-        0.043,
-        0.025,
-      );
-  }
-  box(book, 0xd9471f, 1.19, 0.19, 0.48, 0.21, 2.5, 0.045);
-  box(book, 0x104840, 0, 0, -0.16, 0.23, 2.56, 0.37, 0.1);
-  // Newsprint with a raised globe and latitude lines
-  for (let i = 2; i >= 0; i--) {
-    const g = new T.Group();
-    news.add(g);
-    g.rotation.z = -i * 0.13;
-    g.position.set(i * 0.19 - 0.19, i * 0.075, -i * 0.19);
-    box(g, 0xfff4e1, 0, 0, 0, 2.56, 2.7, 0.17, 0.1);
-    if (i) continue;
-    box(g, 0xd72437, 0, 1, 0.12, 2.22, 0.29, 0.095);
-    box(g, 0x232e46, 0, 0.59, 0.12, 2.21, 0.085, 0.05);
-    const globe = new T.Group();
-    g.add(globe);
-    globe.position.set(-0.58, -0.13, 0.18);
-    globe.rotation.z = -0.26;
-    piece(globe, new T.SphereGeometry(0.54, 36, 24), 0x1766ce, 0, 0, 0);
-    for (let n = 0; n < 5; n++) {
-      piece(
-        globe,
-        new T.TorusGeometry(0.544, 0.016, 8, 48),
-        0xc7eeff,
-        0,
-        0,
-        0,
-      ).rotation.y = (n * Math.PI) / 5;
-    }
-    for (const y of [-0.28, 0, 0.28]) {
-      piece(
-        globe,
-        new T.TorusGeometry(Math.sqrt(0.544 ** 2 - y ** 2), 0.016, 8, 48),
-        0xc7eeff,
-        0,
-        y,
-        0,
-      ).rotation.x = Math.PI / 2;
-    }
-    for (let j = 0; j < 5; j++)
-      box(g, 0x3c4553, 0.61, 0.29 - j * 0.216, 0.12, 1, 0.09, 0.05);
-    for (const y of [-0.89, -1.1])
-      box(g, 0x4c4553, 0, y, 0.12, 2.21, 0.087, 0.056);
+    arc.rotation.set(0, 0, theta);
+    arc.rotateX(0.91);
+    orbit.add(arc);
   }
   const base = [
-    [0.17, -0.4, -0.12],
-    [0.47, 0.28, -0.22],
-    [0.22, -0.43, 0.13],
+    [0.27, -0.22, 0.23],
+    [0.42, 0.26, -0.43],
+    [0.47, -0.24, 0.18],
   ];
   const states = links.map((a, i) => {
     const canvas = a.querySelector("canvas");
@@ -201,8 +124,10 @@ function start() {
       a.querySelector("canvas").style.removeProperty("background"),
     ),
   );
+  rendererCanvas.addEventListener("webglcontextrestored", schedule);
   function draw(now) {
     frame = 0;
+    if (gl.isContextLost()) return;
     const scroll = reduced.matches ? 0 : Math.min(scrollY / innerHeight, 1);
     let moving = false;
     states.forEach((s, i) => {
@@ -227,8 +152,13 @@ function start() {
         z + intro * 0.5,
       );
       model.scale.setScalar(
-        (i === 1 ? 1.04 : 0.94) + s.z * 0.07 - intro * 0.45,
+        (i === 1 ? 0.94 : 1.01) + s.z * 0.07 - intro * 0.45,
       );
+      if (i === 1)
+        fold.children.forEach((page, j) => {
+          page.rotation.y = (j / 24 - 0.5) * (2.94 + s.z * 1.3 + scroll * 0.76);
+        });
+      if (i === 2) orbit.rotation.z += s.z * 0.52 + scroll * 0.68;
       scene.add(model);
       renderer.render(scene, camera);
       scene.remove(model);
