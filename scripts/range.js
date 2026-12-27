@@ -1,8 +1,12 @@
+import { paintLight } from "./light.js";
 import { Matrix4 } from "./three.min.js";
 const get = (s) => document.querySelector(s);
 const stage = get(".stage"),
   scenes = [...document.querySelectorAll(".scene")],
   panels = [...stage.children];
+const light = document.createElement("canvas");
+light.className = "light";
+light.setAttribute("aria-hidden", "true");
 const demo = get(".console"),
   verify = get(".verify"),
   reader = get(".paper");
@@ -10,6 +14,7 @@ for (let i = 0; i < 47; i++) {
   const bar = document.createElement("i");
   bar.style.height =
     12 + Math.abs(Math.sin(i * 0.27) * Math.cos(i * 5)) * 84 + "%";
+  bar.style.animationDelay = i * 9 + "ms";
   get(".graph").append(bar);
 }
 verify.onclick = () => {
@@ -94,6 +99,8 @@ let frame = 0,
   width,
   height,
   items,
+  aimX = 0,
+  aimY = 0,
   mouseX = 0,
   mouseY = 0;
 function layout() {
@@ -108,10 +115,11 @@ function layout() {
       for (const img of panel.querySelectorAll("img")) img.style.opacity = "";
     }
   });
-  stage.replaceChildren(...items);
+  stage.replaceChildren(light, ...items);
   measure();
 }
 function measure() {
+  paintLight(light);
   width = stage.clientWidth;
   height = stage.clientHeight;
   anchors = scenes.map(
@@ -126,6 +134,9 @@ function request() {
 function render() {
   frame = 0;
   const y = scrollY;
+  mouseX += (aimX - mouseX) * 0.14;
+  mouseY += (aimY - mouseY) * 0.14;
+  if (Math.abs(aimX - mouseX) + Math.abs(aimY - mouseY) > 0.003) request();
   let k = 0;
   if (!compact.matches) while (k < 2 && y >= anchors[k + 1]) k++;
   let t = compact.matches
@@ -134,8 +145,23 @@ function render() {
         0,
         Math.min(1, (y - anchors[k]) / (anchors[k + 1] - anchors[k])),
       );
+  // Hold the current product steady while its controls are in reach.
+  t = Math.max(0, Math.min(1, (t - 0.16) / 0.68));
   t = reduced.matches ? Math.round(t) : t * t * (3 - 2 * t);
   const intro = k === 0 ? 1 - t : 0;
+  const path = k + t;
+  const drift = reduced.matches ? 0 : 1;
+  light.style.transform =
+    "translate3d(" +
+    -mouseX * drift * 14 +
+    "px," +
+    drift * (mouseY * 12 - Math.sin(path * 2.2) * height * 0.11) +
+    "px,0) scale(" +
+    (1 + path * 0.14) +
+    ")";
+  light.style.opacity = 0.53 + intro * 0.47;
+  light.style.filter =
+    path > 1 ? "hue-rotate(" + (path - 1) * 95 + "deg)" : "none";
   items.forEach((panel, i) => {
     const [x, v, z, yaw, roll, size, opacity] = shots[k][i].map(
       (a, j) => a + (shots[k + 1][i][j] - a) * t,
@@ -172,13 +198,40 @@ addEventListener(
 );
 addEventListener("pointermove", (e) => {
   if (compact.matches || reduced.matches || scrollY > height) return;
-  mouseX = (e.clientX / innerWidth) * 2 - 1;
-  mouseY = (e.clientY / innerHeight) * 2 - 1;
+  aimX = (e.clientX / innerWidth) * 2 - 1;
+  aimY = (e.clientY / innerHeight) * 2 - 1;
   request();
 });
 compact.onchange = layout;
 reduced.onchange = request;
 layout();
+if (!reduced.matches && scrollY === 0 && !location.hash) {
+  light.animate(
+    [{ clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0 0 0)" }],
+    { duration: 1150, easing: "cubic-bezier(.2,.72,.3,1)" },
+  );
+  items.forEach((panel, i) => {
+    const x = [-18, 28, 105][i],
+      y = [105, -125, 65][i];
+    panel.animate(
+      [
+        {
+          translate: x + "px " + y + "px",
+          rotate: (i - 1) * 18 + "deg",
+          scale: ".7",
+          opacity: 0,
+        },
+        { translate: "0px 0px", rotate: "0deg", scale: "1", opacity: 1 },
+      ],
+      {
+        duration: 900,
+        delay: [120, 0, 230][i],
+        fill: "backwards",
+        easing: "cubic-bezier(.18,.8,.18,1)",
+      },
+    );
+  });
+}
 const observer = new ResizeObserver(measure);
 [stage, ...scenes].forEach((el) => observer.observe(el));
 

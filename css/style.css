@@ -952,3 +952,125 @@ section {
     cursor: pointer;
   }
 }
+.light {
+  position: absolute;
+  left: calc(50% - 80vw - min(259.6px, 19.36vw));
+  top: -7%;
+  width: 160vw;
+  height: 114%;
+  pointer-events: none;
+  z-index: -1;
+  mask-image: linear-gradient(transparent, #000 16%, #000 84%, transparent);
+}
+.stage::before {
+  background: radial-gradient(ellipse closest-side, #db622639, transparent);
+}
+.console {
+  background: linear-gradient(135deg, #26252a, #0d0e11 75%);
+  border-color: #ffffff39;
+}
+.verify {
+  transition: box-shadow 0.32s;
+}
+.allowed .verify {
+  box-shadow:
+    0 0 45px #50da8050,
+    0 6px 32px #0007;
+}
+.scene .primary {
+  background: linear-gradient(110deg, #ffda99, #ffaf61);
+  box-shadow: 0 2px 24px #ff99262e;
+}
+.opening h1 {
+  color: #fff;
+  background: linear-gradient(165deg, #fff 38%, #ffe6c9 88%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .opening h1,
+  .opening p,
+  .opening .actions {
+    animation: title-in 0.8s cubic-bezier(0.16, 0.8, 0.21, 1) backwards;
+  }
+  .opening p {
+    animation-delay: 0.1s;
+  }
+  .opening .actions {
+    animation-delay: 0.2s;
+  }
+  .passage [aria-pressed="true"] {
+    background: linear-gradient(#ffcf59, #ffcf59) no-repeat;
+    animation: mark 0.36s ease-out;
+  }
+  .allowed .box {
+    animation: pop 0.4s ease;
+  }
+  .graph i {
+    transform-origin: bottom;
+    animation: draw 0.72s ease-out backwards;
+  }
+  .allowed .graph i {
+    animation: refresh 0.52s ease-out;
+  }
+}
+@keyframes title-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+    filter: blur(6px);
+  }
+}
+@keyframes mark {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+@keyframes pop {
+  50% {
+    transform: scale(1.18);
+  }
+}
+@keyframes draw {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes refresh {
+  50% {
+    transform: scaleY(0.68);
+  }
+}
+@media (max-width: 800px) {
+  .light {
+    left: -20%;
+    width: 140%;
+    height: 135%;
+    top: -15%;
+  }
+}
+@media (max-width: 800px) {
+  .stage .light {
+    mask-image: linear-gradient(
+      transparent,
+      #000 24%,
+      #000 74%,
+      transparent 88%
+    );
+  }
+  #products .console {
+    box-shadow: 0 12px 56px #d1551d21;
+  }
+  #pustakalaya .paper {
+    box-shadow: 0 14px 65px #ffbb5926;
+  }
+  .phones img[data-slot="0"] {
+    box-shadow:
+      0 0 0 1px #888,
+      0 10px 36px #080808,
+      0 12px 70px #4695ff30;
+  }
+}
