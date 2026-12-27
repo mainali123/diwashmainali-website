@@ -45,79 +45,124 @@ const model = new T.Object3D(),
 const clamp = (x) => Math.min(1, Math.max(0, x));
 const ease = (x) => clamp(x) ** 2 * (3 - 2 * clamp(x));
 const mix = (x, y, t) => x + (y - x) * t;
+// Build the same DM monogram as the masthead from short, extruded strokes.
+function stroke(x, y, u, v, t, n) {
+  return [
+    mix(x, u, t),
+    mix(y, v, t),
+    0,
+    0,
+    0,
+    Math.atan2(v - y, u - x),
+    Math.hypot(u - x, v - y) / n + 0.025,
+    0.37,
+    0.59,
+    0.32 + 0.48 * t,
+  ];
+}
+function monogram(i) {
+  if (i < 30) return stroke(-2.24, -1.16, -2.24, 1.16, i / 29, 30);
+  if (i < 50)
+    return stroke(
+      -2.24,
+      i < 40 ? 1.16 : -1.16,
+      -1.49,
+      i < 40 ? 1.16 : -1.16,
+      (i % 10) / 9,
+      10,
+    );
+  if (i < 100) {
+    const a = ((i - 50) / 49 - 0.5) * Math.PI;
+    return [
+      -1.49 + 1.16 * cos(a),
+      1.16 * sin(a),
+      0,
+      0,
+      0,
+      a + Math.PI / 2,
+      0.1,
+      0.37,
+      0.59,
+      0.55 + 0.25 * sin(a),
+    ];
+  }
+  const nodes = [
+    [-0.12, -1.16],
+    [-0.12, 1.16],
+    [1.14, -0.36],
+    [2.4, 1.16],
+    [2.4, -1.16],
+  ];
+  const k = Math.floor((i - 100) / 20);
+  return stroke(...nodes[k], ...nodes[k + 1], (i % 20) / 19, 20);
+}
+function shield(i) {
+  if (i >= 144) {
+    const t = i - 144,
+      short = t < 13;
+    return [
+      ...stroke(
+        ...(short ? [-0.78, 0.13, -0.2, -0.45] : [-0.2, -0.45, 0.86, 0.7]),
+        short ? t / 12 : (t - 13) / 22,
+        short ? 13 : 23,
+      ).slice(0, 2),
+      0.56,
+      0,
+      0,
+      short ? -0.785 : 0.826,
+      0.11,
+      0.25,
+      0.14,
+      1,
+    ];
+  }
+  const x = (i / 143 - 0.5) * 3.42,
+    r = Math.abs(x) / 1.71;
+  const top = 2.04 - 0.59 * Math.sin((r * Math.PI) / 2),
+    base = -2.04 + 1.68 * (1 - Math.sqrt(1 - r * r)) + 0.37 * r;
+  return [
+    x,
+    (top + base) / 2,
+    0.23 - 0.53 * r * r,
+    0,
+    0,
+    0,
+    0.025,
+    top - base,
+    0.45,
+    0.1 + 0.5 * r + 0.13 * (x > 0),
+  ];
+}
 const poses = Array.from({ length: count }, (_, i) => {
-  const t = i / count,
-    a = t * 2 * PI,
-    side = i < 90 ? -1 : 1,
+  const side = i < 90 ? -1 : 1,
     q = (i % 90) / 90;
   const sweep = 0.045 + 0.19 * q + 0.83 * q ** 8;
-  // Position, rotation, dimensions, then colour along the cobalt-to-ice ramp.
-  const shapes = [
-    [
-      2.28 * cos(a),
-      1.01 * sin(2 * a),
-      1.15 * sin(a),
-      a * 0.5,
-      -a,
-      0,
-      0.044,
-      1.28,
-      0.83,
-      0.48 + 0.46 * cos(a * 3),
-    ],
-    [
-      side * 1.17 * cos(sweep),
-      1.17 * sin(sweep) - 0.53,
-      0,
-      0,
-      0,
-      side * sweep,
-      2.34,
-      0.014,
-      2.95,
-      0.16 + 0.82 * q,
-    ],
-    [
-      (t - 0.5) * 5.25,
-      0.55 * sin(3 * PI * t),
-      0.77 * cos(3 * PI * t),
-      0.5 * cos(3 * PI * t),
-      -0.5 + 0.95 * sin(3 * PI * t),
-      0.12,
-      0.017,
-      1.9,
-      1.26,
-      0.48 + 0.47 * cos(5 * PI * t),
-    ],
-    [
-      (t - 0.5) * 2.15,
-      0,
-      0.22 * sin(a),
-      0,
-      0.25 * sin(a),
-      -0.12,
-      0.017,
-      3.6,
-      0.28,
-      0.5 + 0.45 * cos(a),
-    ],
+  const book = [
+    side * 1.17 * cos(sweep),
+    1.17 * sin(sweep) - 0.53,
+    0,
+    0,
+    0,
+    side * sweep,
+    2.34,
+    0.014,
+    2.95,
+    0.16 + 0.82 * q,
   ];
-  const tier = Math.floor(i / 60),
-    slot = i % 60;
-  shapes.push([
-    ((slot % 10) - 4.5) * 0.41,
-    (tier - 1) * 1.05,
-    (Math.floor(slot / 10) - 2.5) * 0.42,
+  const layer = Math.floor(i / 60) - 1;
+  const phone = [
+    layer * 0.9 + ((i % 60) / 59 - 0.5) * 1.82,
     0,
+    -Math.abs(layer) * 0.6,
     0,
-    0,
-    0.38,
-    0.25,
-    0.39,
-    0.15 + tier * 0.32,
-  ]);
-  shapes.push(shapes[0]);
-  return shapes;
+    -layer * 0.23,
+    -layer * 0.19,
+    0.033,
+    3.52,
+    0.21,
+    0.21 + 0.48 * ((i % 60) / 60),
+  ];
+  return [monogram(i), shield(i), book, phone];
 });
 const palette = [0x101b88, 0x2946ed, 0x698aff, 0xc4e6ff].map(
   (n) => new T.Color(n),
@@ -157,15 +202,8 @@ function go(i) {
 }
 next.onclick = () => go(current + 1);
 const page = stage.querySelector(".paper"),
-  glyphs = stage.querySelector(".glyphs");
+  phone = stage.querySelector(".phone");
 const narrow = matchMedia("(max-width:760px)");
-const compare = stage.querySelector(".compare");
-compare.onclick = () => {
-  const show = compare.getAttribute("aria-pressed") !== "true";
-  compare.setAttribute("aria-pressed", show);
-  compare.textContent = show ? "Show one headline" : "Compare sample headlines";
-  stage.classList.toggle("comparing", show);
-};
 stage.querySelector(".begin").onclick = () => go(1);
 page
   .querySelectorAll("button")
@@ -177,48 +215,18 @@ page
           b.getAttribute("aria-pressed") !== "true",
         )),
   );
-let compareMode = 0;
-const events = stage.querySelectorAll(".events button");
-events.forEach(
-  (b, i) =>
-    (b.onclick = () => {
-      compareMode = i;
-      events.forEach((item, j) => item.setAttribute("aria-pressed", j === i));
-      stage.querySelector("#finding").textContent = i
-        ? "Read the original reports side by side. Which details do they agree on, and which appear in only one account?"
-        : "Start with a phrase from a headline to find related coverage.";
-      paint();
+const tabs = stage.querySelectorAll(".events button");
+tabs.forEach(
+  (button, index) =>
+    (button.onclick = () => {
+      tabs.forEach((tab, i) => {
+        tab.setAttribute("aria-pressed", i === index);
+        phone.children[i].dataset.slot = (3 + i - index) % 3;
+        phone.children[i].setAttribute("aria-hidden", i !== index);
+      });
     }),
 );
-const slips = document.createElement("div");
-slips.className = "slips";
-slips.setAttribute("aria-hidden", "true");
-stage.append(slips);
-for (const topic of ["खेल", "समाज", "नगर", "शिक्षा", "नगर", "कला"]) {
-  const sheet = document.createElement("div");
-  sheet.innerHTML =
-    '<b lang="ne">समाचार</b><small>' + topic + "</small><i></i>";
-  slips.append(sheet);
-}
-const words = [
-  "शहर",
-  "घर",
-  "बाटो",
-  "समाचार",
-  "नेपाल",
-  "भाषा",
-  "नगर",
-  "गाउँ",
-  "शब्द",
-  "सीमा",
-  "कथा",
-  "नक्सा",
-];
-for (const word of words) {
-  const el = document.createElement("span");
-  el.textContent = word;
-  glyphs.append(el);
-}
+tabs[0].click();
 function paint() {
   const index = Math.min(chapters.length - 2, Math.floor(progress)),
     part = progress - index;
@@ -226,17 +234,16 @@ function paint() {
   if (active !== current) {
     current = active;
     stage.dataset.scene = active;
-    page.inert = active !== 1;
+    page.inert = active !== 2;
+    phone.inert = active !== 3;
     buttons.forEach((button, i) =>
       button.setAttribute("aria-current", i === active),
     );
     next.textContent = [
-      reduce.matches ? "Next chapter →" : "Scroll to explore ↓",
-      "MisinfoNepal ↓",
-      "Nepal News ↓",
       "Enigma ↓",
-      "About me ↓",
-      "Projects ↓",
+      "Pustakalaya ↓",
+      "MisinfoNepal ↓",
+      "Project links ↓",
     ][active];
   }
   chapters.forEach((chapter, i) => {
@@ -246,77 +253,33 @@ function paint() {
     chapter.style.transform = "translateY(" + d * 55 + "px)";
   });
   const blend = ease((part - 0.1) / 0.8);
-  const position = [1, -1, 1, -1, 1, 0];
-  const shift = mix(position[index], position[index + 1], blend);
-  const mobile = narrow.matches;
-  const dx = mobile ? 0 : shift * stage.clientWidth * 0.258;
-  const finale = mobile ? 0 : ease((progress - 4.12) / 0.78);
-  host.style.transform =
-    "translate3d(" +
-    dx +
-    "px," +
-    finale * stage.clientHeight * 0.16 +
-    "px,0) scale(" +
-    (1 - finale * 0.32) +
-    ")";
-  const turn = ease(progress);
-  const dissolve = ease((progress - 1.16) / 0.63);
+  const dx = narrow.matches
+    ? 0
+    : cos(PI * (index + blend)) * stage.clientWidth * 0.258;
+  host.style.transform = "translateX(" + dx + "px)";
+  const reading = ease((progress - 1.52) / 0.41);
+  const news = ease((progress - 2.46) / 0.44);
   page.style.transform =
     "translate(-50%,-50%) translateX(" +
     dx +
     "px) perspective(900px) rotateY(" +
-    ((1 - turn) * -17 + dissolve * 78) +
-    "deg) rotateZ(" +
-    ((1 - turn) * 9 - dissolve * 22) +
+    ((1 - reading) * -70 + news * 78) +
     "deg) scale(" +
-    (1 - dissolve * 0.48 - 0.16 * (1 - turn)) +
+    (reading * 0.8 + 0.08) +
     ")";
-  page.style.opacity =
-    (1 - dissolve) * (reduce.matches ? 1 : ease(entrance * 1.6));
-  const spread = ease((progress - 1.13) / 0.86);
-  const collapse = ease((progress - 2.12) / 0.71);
-  slips.style.transform = "translateX(" + dx + "px)";
-  slips.style.opacity = spread * (1 - collapse);
-  Array.from(slips.children).forEach((el, i) => {
-    const pos = i - 2.5,
-      focus = i === 2 || (compareMode && i === 4);
-    const x = pos * host.clientWidth * 0.132 * spread * (1 - collapse);
-    const y = sin(pos * 1.5) * host.clientWidth * 0.068 * spread;
-    el.style.transform =
-      "translate(-50%,-50%) translate(" +
-      x +
-      "px," +
-      y +
-      "px) rotate(" +
-      pos * 6 +
-      "deg) scale(" +
-      (focus ? 1.2 : 0.87) +
-      ") rotateX(" +
-      collapse * 80 +
-      "deg)";
-    el.classList.toggle("selected", focus);
-  });
-  glyphs.style.transform = "translateX(" + dx + "px)";
-  glyphs.style.opacity = spread * (1 - ease((progress - 2.12) / 0.73));
-  Array.from(glyphs.children).forEach((el, i) => {
-    const a = (i * PI) / 6 + spread * 0.55 + compareMode * 0.35;
-    el.style.transform =
-      "translate(-50%,-50%) translate(" +
-      cos(a) * spread * host.clientWidth * 0.425 +
-      "px," +
-      sin(a) *
-        spread *
-        Math.min(host.clientHeight * 0.41, host.clientWidth * 0.34) +
-      "px)";
-  });
-  stage.querySelector(".phone").style.opacity =
-    1 - ease((Math.abs(progress - 3) - 0.17) / 0.24);
-  host.style.opacity =
-    1 - 0.64 * ease(progress) * (1 - dissolve) - 0.34 * spread * (1 - collapse);
+  page.style.opacity = reading * (1 - news);
+  phone.style.transform =
+    "translateX(" +
+    dx +
+    "px) perspective(900px) rotateY(" +
+    (1 - news) * 65 +
+    "deg)";
+  phone.style.opacity = news;
+  host.style.opacity = 1 - 0.24 * reading - 0.76 * news;
   camera.position.z =
-    Math.max(9.8, 12.7 / camera.aspect) * (1 - 0.13 * sin(PI * blend));
-  const angles = [0.32, 0.56, 0.13, 0.53, 0.43, 0.32],
-    turns = [-0.32, -0.38, -0.23, 0.68, -0.47, -0.32];
+    Math.max(10.2, 11.4 / camera.aspect) * (1 - 0.09 * sin(PI * blend));
+  const angles = [0.12, 0.08, 0.62, 0.06],
+    turns = [-0.24, -0.23, -0.34, 0];
   mesh.rotation.set(
     mix(angles[index], angles[index + 1], blend),
     mix(turns[index], turns[index + 1], blend) +

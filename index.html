@@ -40,77 +40,54 @@
           <div class="chapter opening">
             <h1>Diwash <br />Mainali</h1>
             <p>
-              I build tools for reading books, checking Nepali news and
-              protecting websites.
+              I build bot protection for websites, a digital library and a news
+              platform for Nepal.
             </p>
             <button class="begin">Explore my projects <span>↓</span></button>
+          </div>
+          <div class="chapter systems">
+            <h2>Enigma</h2>
+            <p>
+              I built Enigma to stop automated signups, fake orders and password
+              guessing. A verification widget checks the visitor, and your
+              server verifies the result.
+            </p>
+            <p class="hint">
+              Set rules for each path, limit repeat requests and inspect each
+              verdict in the traffic log.
+            </p>
+            <a href="https://enigmasecurity.biz/">Explore Enigma ↗</a>
           </div>
           <div class="chapter reader">
             <h2>Pustakalaya</h2>
             <p>
-              A good passage is easy to lose. I built a reading desk that keeps
-              highlights, vocabulary and citations beside the original text.
+              One library for books, papers and comics. Pick up where you left
+              off, adjust the type and paper colour, and save highlights as you
+              read.
             </p>
-            <p class="hint">Try highlighting a sentence on the page.</p>
+            <p class="hint">Select a sentence on the page to highlight it.</p>
             <a href="https://pustakalaya.biz/">Open Pustakalaya ↗</a>
           </div>
           <div class="chapter archive">
             <h2>MisinfoNepal</h2>
             <p>
-              When a claim appears in the news, I want to see who else covered
-              it. MisinfoNepal brings reports from Nepali outlets into one
-              searchable archive.
+              I group reports about the same story across Nepali news outlets so
+              readers can compare how different publishers cover it.
             </p>
-            <div class="events">
-              <button aria-pressed="true">Search</button
-              ><button aria-pressed="false">Compare</button>
+            <a href="https://misinfonepal.com/">Visit MisinfoNepal ↗</a>
+            <p class="hint">
+              <strong>Nepal News</strong> is the Android app. Read in Nepali or
+              English and filter the feed by publisher.
+            </p>
+            <div class="events" aria-label="Android screenshots">
+              <button aria-pressed="true">Feed</button
+              ><button aria-pressed="false">Coverage</button
+              ><button aria-pressed="false">Filters</button>
             </div>
-            <p id="finding" aria-live="polite">
-              Start with a phrase from a headline to find related coverage.
-            </p>
-            <a href="https://misinfonepal.com/">Search MisinfoNepal ↗</a>
-          </div>
-          <div class="chapter mobile-news">
-            <h2>Nepal News</h2>
-            <p>
-              I brought MisinfoNepal to Android so readers can compare accounts
-              of the same story on their commute.
-            </p>
-            <button class="compare" aria-pressed="false">
-              Compare sample headlines
-            </button>
             <a
               href="https://play.google.com/store/apps/details?id=com.misinfonepal"
               >Get Nepal News on Google Play ↗</a
             >
-          </div>
-          <div class="chapter systems">
-            <h2>Enigma</h2>
-            <p>
-              Running public sites means dealing with bots. I built a
-              self-hosted reverse proxy that checks requests before they reach
-              the site.
-            </p>
-            <ol>
-              <li>Inspect incoming traffic.</li>
-              <li>Challenge suspicious requests.</li>
-              <li>Review activity and manage blocklists.</li>
-            </ol>
-            <a href="https://enigmasecurity.biz/">Explore Enigma ↗</a>
-          </div>
-          <div class="chapter end">
-            <h2>From reader to server</h2>
-            <p>
-              I build both ends of the experience, from the passage you
-              highlight to the infrastructure that delivers it.
-            </p>
-            <div class="profiles">
-              <a href="#products">All projects</a
-              ><a href="https://github.com/mainali123">GitHub</a
-              ><a href="https://www.linkedin.com/in/diwash-mainali/"
-                >LinkedIn</a
-              >
-            </div>
           </div>
           <div class="paper" lang="en">
             <div class="folio">
@@ -139,17 +116,11 @@
               />
             </svg>
           </div>
-          <div class="glyphs" aria-hidden="true" lang="ne"></div>
-          <div class="phone" aria-hidden="true">
-            <div class="screen">
-              <strong>Nepal News</strong><small>Sample coverage</small
-              ><b>New city bus route opens on Monday</b>
-              <div class="route">● ── ● ── ● ── ●</div>
-              <div class="second">
-                <small>Another perspective</small
-                ><b>Commuters get a direct link to the city centre</b>
-              </div>
-            </div>
+          <div class="phone">
+            <img src="images/news-feed.png" alt="Nepal News Android feed" /><img
+              src="images/news-story.png"
+              alt="Story with coverage from two sources"
+            /><img src="images/news-filter.png" alt="Filter by news outlet" />
           </div>
           <div class="story-controls">
             <button id="next">Scroll to explore ↓</button>
@@ -161,32 +132,21 @@
       <section id="products">
         <h2>Projects</h2>
         <div class="work">
-          <a href="https://misinfonepal.com/"
-            ><strong>MisinfoNepal</strong
-            ><span
-              >Search and fact-check news coverage across Nepali media.</span
-            ></a
+          <a href="https://enigmasecurity.biz/"
+            ><strong>Enigma</strong
+            ><span>Bot verification for forms, logins and checkout.</span></a
           >
           <a href="https://pustakalaya.biz/"
             ><strong>Pustakalaya</strong
             ><span
-              >A reading desk for annotating books, reviewing vocabulary and
-              organizing citations.</span
+              >Read, annotate and organize books, papers and comics.</span
             ></a
           >
-          <a
-            href="https://play.google.com/store/apps/details?id=com.misinfonepal"
-            ><strong>Nepal News</strong
+          <a href="https://misinfonepal.com/"
+            ><strong>MisinfoNepal</strong
             ><span
-              >An Android app for reading and comparing Nepali news
-              reports.</span
-            ></a
-          >
-          <a href="https://enigmasecurity.biz/"
-            ><strong>Enigma</strong
-            ><span
-              >A self-hosted proxy that screens bot traffic before it reaches a
-              website.</span
+              >Compare coverage from Nepali publishers on the web and in Nepal
+              News for Android.</span
             ></a
           >
         </div>
