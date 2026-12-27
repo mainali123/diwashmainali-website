@@ -599,3 +599,383 @@ h2 {
     scroll-behavior: auto;
   }
 }
+@font-face {
+  font-family: Nepali;
+  src: url(../fonts/nepali.woff2);
+  font-display: swap;
+}
+html {
+  overflow-x: clip;
+}
+#story {
+  height: 610svh;
+}
+.stage:before {
+  background:
+    radial-gradient(ellipse 60% 85% at 78% 47%, #d0dbff, transparent),
+    linear-gradient(#fff, var(--paper));
+}
+.stage button {
+  font-family: inherit;
+  cursor: pointer;
+}
+.chapter {
+  inset: 50% auto auto 0;
+  text-align: left;
+  width: 46%;
+  translate: 0 -50%;
+}
+.chapter.reader,
+.chapter.urban {
+  left: 54%;
+}
+.chapter :is(h1, h2) {
+  font-size: clamp(46px, min(5.4vw, 9vh), 80px);
+  line-height: 1.04;
+  letter-spacing: -0.065em;
+  text-wrap: balance;
+}
+.chapter h1 {
+  font-size: clamp(74px, min(9vw, 14vh), 135px);
+  line-height: 0.94;
+}
+.chapter p {
+  margin: 24px 0;
+  max-width: 40ch;
+  font-size: clamp(16px, 1.4vw, 21px);
+}
+.chapter .hint,
+#finding {
+  font-size: 16px;
+}
+.chapter button {
+  background: none;
+  color: var(--blue);
+  font-weight: 650;
+  font-size: 15px;
+  border: none;
+  padding: 0;
+}
+.chapter .begin {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 17px;
+}
+.begin span {
+  font-size: 24px;
+}
+.chapter .boundary {
+  display: block;
+  margin-bottom: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.events {
+  display: flex;
+  gap: 24px;
+  border-bottom: 1px solid var(--line);
+}
+.events button {
+  padding: 8px 0;
+  color: var(--muted);
+}
+.events [aria-pressed="true"] {
+  color: var(--blue);
+  box-shadow: 0 2px var(--blue);
+}
+.chapter ol {
+  padding-left: 22px;
+  line-height: 2;
+}
+.chapter li::marker {
+  color: var(--blue);
+}
+.sculpture,
+.glyphs,
+.border-map {
+  position: absolute;
+  width: 56%;
+  height: 69%;
+  inset: 15.5% auto auto 22%;
+  pointer-events: none;
+}
+.glyphs span {
+  font:
+    clamp(17px, 1.65vw, 29px) Nepali,
+    serif;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  color: #142978;
+  text-shadow: 0 1px 5px white;
+}
+.glyphs,
+.border-map {
+  opacity: 0;
+}
+.border-map {
+  left: -4%;
+  display: grid;
+  align-items: center;
+}
+.stage[data-scene="3"].show-border .border-map {
+  opacity: 1;
+}
+.paper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: min(30vw, 44svh, 390px);
+  transform: translate(-50%, -50%);
+  background: linear-gradient(110deg, #fffef7, #f9f4e8);
+  color: #192755;
+  box-shadow:
+    -2px 3px #e5dfd0,
+    -4px 6px #fffcf1,
+    0 25px 55px #16246138;
+  padding: 2.1em;
+  text-align: left;
+  font-size: min(1.18vw, 1.73svh, 15px);
+  border-radius: 3px;
+  pointer-events: none;
+}
+[data-scene="1"] .paper {
+  pointer-events: auto;
+}
+.folio {
+  display: flex;
+  justify-content: space-between;
+  font:
+    0.78em "IBM Plex Mono",
+    monospace;
+  padding-bottom: 1em;
+  border-bottom: 1px solid #18285166;
+}
+.nepali {
+  font:
+    5.7em/1.2 Nepali,
+    serif;
+  margin-top: 0.55em;
+}
+.translation {
+  font:
+    italic 1.35em Georgia,
+    serif;
+}
+.passage {
+  margin: 2em 0 1em;
+}
+.passage button {
+  display: block;
+  text-align: left;
+  background: none;
+  border: 0;
+  padding: 0.1em 0;
+  color: inherit;
+  font:
+    1.22em/1.45 Georgia,
+    serif;
+}
+.passage button[aria-pressed="true"] {
+  background: linear-gradient(
+    transparent 13%,
+    #ffe078 13% 86%,
+    transparent 86%
+  );
+}
+.passage button:hover {
+  text-decoration: underline;
+}
+.paper svg {
+  display: block;
+  width: 100%;
+  color: var(--blue);
+}
+.chapter.end {
+  width: 100%;
+  top: 23%;
+  text-align: center;
+}
+.end p {
+  margin: 18px auto;
+  max-width: 62ch;
+}
+
+@media (max-width: 760px) {
+  .stage {
+    min-height: 620px;
+  }
+  .chapter,
+  .chapter.reader,
+  .chapter.urban,
+  .chapter.end {
+    inset: 7% 0 auto;
+    width: 100%;
+    translate: none;
+    text-align: center;
+  }
+  .chapter.opening {
+    top: 13%;
+  }
+  .chapter h1 br {
+    display: none;
+  }
+  .chapter h1 br:after {
+    content: " ";
+  }
+  .chapter h1 {
+    font-size: 11vw;
+  }
+  .chapter h2 {
+    font-size: clamp(28px, 7.8vw, 45px);
+  }
+  .chapter p,
+  .chapter .hint,
+  #finding {
+    font-size: clamp(14px, 1.92svh, 17px);
+    margin: 12px auto;
+    line-height: 1.41;
+  }
+  .chapter .begin,
+  .chapter .boundary {
+    margin: 6px auto;
+  }
+  .events,
+  .profiles {
+    justify-content: center;
+  }
+  .chapter ol {
+    display: inline-block;
+    text-align: left;
+    line-height: 1.6;
+    font-size: 14px;
+    margin: 0 auto 10px;
+  }
+  .chapter > a {
+    display: block;
+    font-size: 14px;
+  }
+  .sculpture,
+  .glyphs,
+  .border-map,
+  .stage[data-scene="5"] .sculpture {
+    inset: 46% 0 auto;
+    width: 100%;
+    height: 41%;
+  }
+  .paper {
+    top: 63%;
+    width: min(53vw, 29svh);
+    font-size: min(2.09vw, 1.145svh);
+  }
+  .steps button {
+    padding: 12px 2px;
+  }
+  .steps button:after {
+    width: 9px;
+  }
+  .story-controls {
+    font-size: 11px;
+    bottom: 2%;
+  }
+  .stage:before {
+    background:
+      radial-gradient(ellipse 90% 53% at 50% 62%, #d0dbff, transparent),
+      var(--paper);
+  }
+}
+@media (max-width: 380px) {
+  .story-controls {
+    font-size: 10px;
+  }
+  .steps button:after {
+    width: 7px;
+  }
+  .chapter.urban {
+    top: 4%;
+  }
+}
+@media (prefers-reduced-motion: reduce), (max-height: 510px) {
+  #story {
+    height: auto;
+  }
+}
+
+.slips {
+  position: absolute;
+  left: 22%;
+  top: 50%;
+  width: 56%;
+  pointer-events: none;
+}
+.slips div {
+  position: absolute;
+  left: 50%;
+  width: 21%;
+  background: #fffdf8;
+  padding: 2%;
+  box-shadow: 0 6px 18px #15225833;
+  color: #22366c;
+  line-height: 1.15;
+  transition: transform 0.12s linear;
+}
+.slips .selected {
+  z-index: 1;
+  background: #fff0b8;
+}
+.slips b {
+  font:
+    clamp(11px, 1.42vw, 22px) Nepali,
+    serif;
+}
+.slips small {
+  display: block;
+  font:
+    11px "IBM Plex Mono",
+    monospace;
+  border-top: 1px solid;
+  margin-top: 4px;
+}
+.slips i {
+  display: block;
+  margin-top: 7%;
+  aspect-ratio: 1.5;
+  background: repeating-linear-gradient(#84889f 0 1px, transparent 1px 5px);
+}
+@media (max-width: 760px) {
+  .slips {
+    left: 0;
+    top: 66%;
+    width: 100%;
+  }
+}
+@media (max-width: 760px) and (max-height: 700px) {
+  .chapter p,
+  .chapter .hint,
+  #finding {
+    margin: 7px auto;
+    font-size: 13px;
+  }
+  .chapter.urban {
+    top: 4%;
+  }
+  .chapter .boundary {
+    margin: 1px auto;
+  }
+  .chapter h2 {
+    font-size: 26px;
+  }
+  .chapter ol {
+    margin: 0 auto;
+    font-size: 13px;
+  }
+  .paper {
+    top: 65%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slips div {
+    transition: none;
+  }
+}

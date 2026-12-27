@@ -37,47 +37,124 @@
       <div id="story">
         <div class="stage">
           <div class="sculpture" aria-hidden="true"></div>
-          <div class="chapter">
-            <h1>Diwash Mainali</h1>
+          <div class="chapter opening">
+            <h1>Diwash <br />Mainali</h1>
             <p>
-              Software engineer and independent researcher.<br />
-              I build reading tools and study Nepal’s language and cities.
+              I build software and study Nepal through the words people write
+              and the places they build.
             </p>
-            <div class="profiles">
-              <a href="https://github.com/mainali123">GitHub</a
-              ><a href="https://orcid.org/0009-0000-4712-1641">ORCID</a
-              ><a href="https://www.linkedin.com/in/diwash-mainali/"
-                >LinkedIn</a
-              >
-            </div>
+            <button class="begin">Follow one word <span>↓</span></button>
           </div>
-          <div class="chapter">
-            <h2>In the margins</h2>
+          <div class="chapter reader">
+            <h2>Keep the word.</h2>
             <p>
-              I built Pustakalaya so readers can keep their notes, highlights
-              and vocabulary alongside the books they came from.
+              When I mark a passage, I want to remember where I found it. I
+              built Pustakalaya to keep notes next to the text.
             </p>
+            <p class="hint">Try highlighting a sentence on the page.</p>
             <a href="https://pustakalaya.biz/">Open Pustakalaya ↗</a>
           </div>
-          <div class="chapter">
-            <h2>15 years of news</h2>
+          <div class="chapter archive">
+            <h2>What changes in 15 years?</h2>
             <p>
-              What changes in the words a newspaper uses? Utsav Mainali and I
-              traced those shifts across 109,704 Nepali articles.
+              One page gives a word context. Across 109,704 Ekantipur articles,
+              Utsav Mainali and I could trace events through changes in
+              language.
+            </p>
+            <div class="events">
+              <button aria-pressed="true">2015</button
+              ><button aria-pressed="false">2020</button>
+            </div>
+            <p id="finding" aria-live="polite">
+              The 2015 earthquake left a detectable signal in the language of
+              the archive.
             </p>
             <a href="https://doi.org/10.21203/rs.3.rs-8630749/v1"
-              >Read the paper ↗</a
+              >Explore Ekantipur-15Y ↗</a
             >
           </div>
-          <div class="chapter">
-            <h2>Where cities end</h2>
+          <div class="chapter urban">
+            <h2>Who gets to call it a city?</h2>
             <p>
-              A municipal boundary tells one story. I mapped 12.16 million
-              buildings to see where Nepal’s towns actually take shape.
+              In Nepal, the word “urban” has legal force. I compared the
+              official labels of all 753 local governments with 12.16 million
+              building footprints.
             </p>
+            <p>
+              <strong>About one in three</strong> legally rural units contained
+              a dense urban core.
+            </p>
+            <button class="boundary" aria-pressed="false">
+              Show illustrative boundary
+            </button>
             <a href="https://doi.org/10.21203/rs.3.rs-11463872/v1"
-              >Read the study ↗</a
+              >Read Urban by Decree ↗</a
             >
+          </div>
+          <div class="chapter systems">
+            <h2>Under the search box</h2>
+            <p>
+              Reading an archive starts with finding one article. Here’s how I
+              make Nepali news searchable in MisinfoNepal.
+            </p>
+            <ol>
+              <li><b>Prefect</b> runs the analysis pipeline.</li>
+              <li><b>Meilisearch</b> indexes the coverage.</li>
+              <li><b>Go</b> serves results to the app.</li>
+            </ol>
+            <a href="https://misinfonepal.com/">Search MisinfoNepal ↗</a>
+          </div>
+          <div class="chapter end">
+            <h2>Back to the page.</h2>
+            <p>
+              “City” started as a word in a margin. It became a question I could
+              test against millions of buildings. That’s how my work as an
+              engineer and researcher fits together.
+            </p>
+            <div class="profiles">
+              <a href="#products">Projects</a><a href="#research">Papers</a
+              ><a href="#datasets">Data</a
+              ><a href="https://github.com/mainali123">GitHub</a>
+            </div>
+          </div>
+          <div class="paper" lang="en">
+            <div class="folio">
+              Diwash Mainali <span>Field notes &nbsp; / &nbsp; 01</span>
+            </div>
+            <div class="nepali" lang="ne">शहर</div>
+            <div class="translation">city &nbsp; · &nbsp; noun</div>
+            <div class="passage">
+              <button aria-pressed="true">Where does a city end?</button>
+              <button aria-pressed="false">
+                On a map, a line crosses the road.
+              </button>
+              <button aria-pressed="false">
+                On the ground, the houses keep going.
+              </button>
+            </div>
+            <svg
+              viewBox="0 0 300 73"
+              aria-hidden="true"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+            >
+              <path
+                d="M0 66h300M9 66V48h18v18m4 0V38h23v28m-28-28 16-11 17 11H26m39 28V49h15v17m9 0V30h21v36m-23-36h26l-13-8zM121 66V47h55v19m-65-19q37-10 38-17 2 7 37 17zM133 35V26h32v9m-40-9q23-9 24-16 2 8 23 16zm24-16V1m-6 65V54h11v12m30 0V37h18v29m6 0V21h19v45m4 0V44h20v22m6 0V34h12v32m7 0V49h15v17M0 45l33-25 22 9 29-23 30 23 15-7m43 11 33-19 37 22 26-18 32 23"
+              />
+            </svg>
+          </div>
+          <div class="glyphs" aria-hidden="true" lang="ne"></div>
+          <div class="border-map" aria-hidden="true">
+            <svg viewBox="0 0 400 300">
+              <path
+                d="M15 151 155 61 252 92 212 145 295 194 192 253Z"
+                fill="#ffba3520"
+                stroke="#eb8020"
+                stroke-width="3"
+                stroke-dasharray="8 5"
+              />
+            </svg>
           </div>
           <div class="story-controls">
             <button id="next">Scroll to explore ↓</button>
