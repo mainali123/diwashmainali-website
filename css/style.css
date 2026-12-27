@@ -623,3 +623,73 @@ footer {
     mask-image: linear-gradient(transparent 26%, black 63%, transparent);
   }
 }
+
+/* Native scroll timelines keep text reachable when animation is unavailable. */
+@media (prefers-reduced-motion: no-preference) {
+  .has-3d #products canvas {
+    cursor: grab;
+  }
+  .has-3d #products canvas:active {
+    cursor: grabbing;
+  }
+  @media (min-width: 761px) and (min-height: 640px) {
+    .showcase {
+      padding-bottom: 0;
+    }
+    #products {
+      position: sticky;
+      top: 13svh;
+    }
+    .showcase::after {
+      content: "";
+      display: block;
+      height: 25svh;
+    }
+  }
+  @supports (animation-timeline: view()) {
+    .intro h1,
+    .intro p,
+    .profiles {
+      animation: drift linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+    .section-head,
+    .stack-list article,
+    .releases article {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 95%;
+    }
+    .contrib-scroll {
+      animation: unroll linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 100%;
+    }
+  }
+}
+@keyframes drift {
+  to {
+    opacity: 0;
+    transform: translateY(22px) scale(0.96);
+    transform-origin: left;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0.16;
+    transform: perspective(900px) translateY(34px) rotateX(-9deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes unroll {
+  from {
+    clip-path: inset(0 95% 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}

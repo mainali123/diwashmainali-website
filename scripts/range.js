@@ -4,6 +4,17 @@ const light = document.querySelector("#light");
 new ResizeObserver(() => paintLight(light)).observe(light);
 const links = [...document.querySelectorAll("#products article>a:first-child")];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const showcase = document.querySelector(".showcase");
+const clamp = (v, low, high) => Math.min(high, Math.max(low, v));
+let distance = 1,
+  limit = 0;
+function measure() {
+  const rect = showcase.getBoundingClientRect();
+  limit = scrollY + rect.bottom;
+  distance = Math.max(1, limit - innerHeight * 0.23);
+}
+new ResizeObserver(measure).observe(document.body);
+measure();
 const rendererCanvas = document.createElement("canvas");
 const gl = rendererCanvas.getContext("webgl2", {
   antialias: true,
@@ -11,6 +22,7 @@ const gl = rendererCanvas.getContext("webgl2", {
 });
 if (gl) start();
 function start() {
+  document.documentElement.classList.add("has-3d");
   const renderer = new T.WebGLRenderer({
     canvas: rendererCanvas,
     context: gl,
@@ -100,14 +112,48 @@ function start() {
       v: 0,
       zoom: 0,
     };
+    const drag = { x: 0, y: 0, vx: 0, vy: 0 };
+    state.drag = drag;
+    let start,
+      dragged = false;
+    canvas.onpointerdown = (e) => {
+      dragged = false;
+      if (reduced.matches || e.button !== 0 || e.pointerType === "touch")
+        return;
+      e.preventDefault();
+      start = { x: e.clientX, y: e.clientY };
+      canvas.setPointerCapture(e.pointerId);
+    };
+    canvas.onlostpointercapture = () => {
+      start = null;
+      schedule();
+    };
+    canvas.ondragstart = () => false;
+    a.onclick = (e) => {
+      if (dragged && e.detail && e.target === canvas) {
+        e.preventDefault();
+        dragged = false;
+      }
+    };
     a.onpointermove = (e) => {
       if (reduced.matches || e.pointerType === "touch") return;
       const rect = a.getBoundingClientRect();
-      state.u = (e.clientX - rect.left) / rect.width - 0.5;
-      state.v = (e.clientY - rect.top) / rect.height - 0.5;
+      state.u = clamp((e.clientX - rect.left) / rect.width - 0.5, -0.5, 0.5);
+      state.v = clamp((e.clientY - rect.top) / rect.height - 0.5, -0.5, 0.5);
       state.zoom = 1;
+      if (start) {
+        const x = e.clientX - start.x,
+          y = e.clientY - start.y;
+        if (Math.hypot(x, y) > 6) dragged = true;
+        if (dragged) {
+          drag.x = clamp(x, -110, 110);
+          drag.y = clamp(y, -70, 60);
+          drag.vx = drag.vy = 0;
+        }
+      }
       schedule();
     };
+    state.held = () => !!start;
     a.onpointerleave = () => {
       state.u = state.v = state.zoom = 0;
       schedule();
@@ -118,6 +164,7 @@ function start() {
   function schedule() {
     if (!frame) frame = requestAnimationFrame(draw);
   }
+  reduced.addEventListener("change", schedule);
   const startTime = performance.now();
   rendererCanvas.addEventListener("webglcontextlost", () =>
     links.forEach((a) =>
@@ -125,11 +172,29 @@ function start() {
     ),
   );
   rendererCanvas.addEventListener("webglcontextrestored", schedule);
+  let last = startTime,
+    position = 0,
+    speed = 0;
   function draw(now) {
     frame = 0;
     if (gl.isContextLost()) return;
-    const scroll = reduced.matches ? 0 : Math.min(scrollY / innerHeight, 1);
-    let moving = false;
+    const dt = clamp((now - last) / 1000, 0.001, 0.04);
+    last = now;
+    const target = reduced.matches ? 0 : clamp(scrollY / distance, 0, 1);
+    // Critically damped camera with independent spring returns for dragging.
+    const error = position - target;
+    const step = (speed + 14 * error) * dt;
+    position = target + (error + step) * Math.exp(-14 * dt);
+    speed = (speed - 14 * step) * Math.exp(-14 * dt);
+    if (reduced.matches) {
+      position = speed = 0;
+    }
+    const scroll = position;
+    let moving = Math.abs(position - target) + Math.abs(speed) > 0.002;
+    light.style.transform =
+      "translateY(" + scroll * innerHeight * 0.055 + "px)";
+    light.style.opacity = 1 - clamp(scroll * 2, 0, 1);
+
     states.forEach((s, i) => {
       const intro =
         reduced.matches || scrollY
@@ -144,21 +209,44 @@ function start() {
           0.003
       )
         moving = true;
+      const drag = s.drag;
+      if (!s.held()) {
+        for (const key of ["x", "y"]) {
+          const v = "v" + key;
+          drag[v] += -drag[key] * 175 * dt;
+          drag[v] *= Math.exp(-10 * dt);
+          drag[key] += drag[v] * dt;
+          if (Math.abs(drag[key]) + Math.abs(drag[v]) > 0.1) moving = true;
+        }
+      }
+      const pulse = Math.sin(scroll * Math.PI);
+      const kick = clamp(speed, -2, 2);
+      const small = innerWidth <= 760;
+      const dx = drag.x + (small ? 0 : (1 - i) * pulse * 15);
+      const dy =
+        drag.y +
+        (small ? 5 : 15) * (kick * 0.55 - pulse * (i === 1 ? 1.5 : 0.6));
+      s.ctx.canvas.style.translate = dx + "px " + dy + "px";
+      s.ctx.canvas.style.scale = 1 + pulse * (small ? 0.06 : 0.16);
       const model = models[i],
         [x, y, z] = base[i];
       model.rotation.set(
-        x + 0.6 * s.y + scroll * 0.38,
-        y + s.x * 0.95 + intro * 1.8 + scroll * (i === 1 ? -0.75 : 0.75),
-        z + intro * 0.5,
+        x + 0.6 * s.y + scroll * 1.1 + drag.y * 0.014,
+        y +
+          s.x * 0.95 +
+          intro * 1.8 +
+          scroll * (i === 1 ? -3.6 : 3.9) +
+          drag.x * 0.014,
+        z + intro * 0.5 + kick * 0.19 + scroll * (i - 1) * 1.4,
       );
       model.scale.setScalar(
         (i === 1 ? 0.94 : 1.01) + s.z * 0.07 - intro * 0.45,
       );
       if (i === 1)
         fold.children.forEach((page, j) => {
-          page.rotation.y = (j / 24 - 0.5) * (2.94 + s.z * 1.3 + scroll * 0.76);
+          page.rotation.y = (j / 24 - 0.5) * (2.94 + s.z * 1.3 + pulse * 3.6);
         });
-      if (i === 2) orbit.rotation.z += s.z * 0.52 + scroll * 0.68;
+      if (i === 2) orbit.rotation.z += s.z * 0.52 + scroll * 4.2;
       scene.add(model);
       renderer.render(scene, camera);
       scene.remove(model);
@@ -171,7 +259,7 @@ function start() {
   addEventListener(
     "scroll",
     () => {
-      if (!reduced.matches && scrollY < innerHeight * 1.25) schedule();
+      if (!reduced.matches && scrollY < limit) schedule();
     },
     { passive: true },
   );
