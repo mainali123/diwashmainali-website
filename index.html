@@ -35,72 +35,57 @@
     </header>
     <main>
       <div id="story">
-        <div class="stage">
-          <div class="sculpture" aria-hidden="true"></div>
-          <div class="chapter opening">
-            <h1>Diwash <br />Mainali</h1>
-            <p>
-              I build bot protection for websites, a digital library and a news
-              platform for Nepal.
-            </p>
-            <button class="begin">Explore my projects <span>↓</span></button>
-          </div>
-          <div class="chapter systems">
-            <h2>Enigma</h2>
-            <p>
-              I built Enigma to stop automated signups, fake orders and password
-              guessing. A verification widget checks the visitor, and your
-              server verifies the result.
-            </p>
-            <p class="hint">
-              Set rules for each path, limit repeat requests and inspect each
-              verdict in the traffic log.
-            </p>
-            <a href="https://enigmasecurity.biz/">Explore Enigma ↗</a>
-          </div>
-          <div class="chapter reader">
-            <h2>Pustakalaya</h2>
-            <p>
-              One library for books, papers and comics. Pick up where you left
-              off, adjust the type and paper colour, and save highlights as you
-              read.
-            </p>
-            <p class="hint">Select a sentence on the page to highlight it.</p>
-            <a href="https://pustakalaya.biz/">Open Pustakalaya ↗</a>
-          </div>
-          <div class="chapter archive">
-            <h2>MisinfoNepal</h2>
-            <p>
-              I group reports about the same story across Nepali news outlets so
-              readers can compare how different publishers cover it.
-            </p>
-            <a href="https://misinfonepal.com/">Visit MisinfoNepal ↗</a>
-            <p class="hint">
-              <strong>Nepal News</strong> is the Android app. Read in Nepali or
-              English and filter the feed by publisher.
-            </p>
-            <div class="events" aria-label="Android screenshots">
-              <button aria-pressed="true">Feed</button
-              ><button aria-pressed="false">Coverage</button
-              ><button aria-pressed="false">Filters</button>
+        <div class="stage" aria-label="Product previews">
+          <div class="plane console">
+            <div class="window">
+              <i></i><i></i><i></i><span>Enigma / Console</span>
             </div>
-            <a
-              href="https://play.google.com/store/apps/details?id=com.misinfonepal"
-              >Get Nepal News on Google Play ↗</a
-            >
-          </div>
-          <div class="paper" lang="en">
-            <div class="folio">
-              Pustakalaya <span>Field notes &nbsp; / &nbsp; 01</span>
+            <div class="panel">
+              <div class="brandline">
+                <strong>Enigma<span>.</span></strong
+                ><small>Interactive demo</small>
+              </div>
+              <div class="logtitle">Traffic log</div>
+              <div class="graph" aria-hidden="true"></div>
+              <div class="log">
+                <div><code>/checkout</code><span>Challenge</span></div>
+                <div><code>/login</code><span>Block</span></div>
+                <div><code>/articles</code><span>Allow</span></div>
+              </div>
             </div>
-            <div class="nepali" lang="ne">शहर</div>
-            <div class="translation">city &nbsp; · &nbsp; noun</div>
-            <div class="passage">
-              <button aria-pressed="true">Where does a city end?</button>
-              <button aria-pressed="false">
-                On a map, a line crosses the road.
+            <button class="verify">
+              <span class="box"></span
+              ><span class="verdict" aria-live="polite">Verify visitor</span
+              ><img src="images/logos/enigma.png" alt="Enigma" />
+            </button>
+          </div>
+          <div class="plane paper">
+            <div class="bookbar">
+              <img
+                src="images/logos/pustakalaya.svg"
+                alt=""
+              />Pustakalaya<button
+                class="tone"
+                aria-label="Toggle paper colour"
+                aria-pressed="false"
+              >
+                ◐</button
+              ><button
+                class="type"
+                aria-label="Larger text"
+                aria-pressed="false"
+              >
+                Aa
               </button>
-              <button aria-pressed="false">
+            </div>
+            <div class="note">Field notes &nbsp; / &nbsp; Nepal</div>
+            <div lang="ne">शहर</div>
+            <em>city &nbsp; · &nbsp; noun</em>
+            <div class="passage">
+              <button aria-pressed="true">Where does a city end?</button
+              ><button aria-pressed="false">
+                On a map, a line crosses the road.</button
+              ><button aria-pressed="false">
                 On the ground, the houses keep going.
               </button>
             </div>
@@ -115,46 +100,90 @@
                 d="M0 66h300M9 66V48h18v18m4 0V38h23v28m-28-28 16-11 17 11H26m39 28V49h15v17m9 0V30h21v36m-23-36h26l-13-8zM121 66V47h55v19m-65-19q37-10 38-17 2 7 37 17zM133 35V26h32v9m-40-9q23-9 24-16 2 8 23 16zm24-16V1m-6 65V54h11v12m30 0V37h18v29m6 0V21h19v45m4 0V44h20v22m6 0V34h12v32m7 0V49h15v17M0 45l33-25 22 9 29-23 30 23 15-7m43 11 33-19 37 22 26-18 32 23"
               />
             </svg>
+            <div class="saved" aria-live="polite">1 highlight</div>
           </div>
-          <div class="phone">
-            <img src="images/news-feed.png" alt="Nepal News Android feed" /><img
+          <div class="plane phones">
+            <img src="images/news-feed.png" alt="Nepal News Android feed" />
+            <img
               src="images/news-story.png"
-              alt="Story with coverage from two sources"
-            /><img src="images/news-filter.png" alt="Filter by news outlet" />
+              alt="Coverage from two publishers"
+            />
+            <img src="images/news-filter.png" alt="Publisher filters" />
           </div>
-          <div class="story-controls">
-            <button id="next">Scroll to explore ↓</button>
-            <div class="steps" aria-label="Story navigation"></div>
-            <a href="#products">Project links ↓</a>
+        </div>
+        <div class="scenes">
+          <div class="scene opening">
+            <div>
+              <h1>Diwash <br />Mainali</h1>
+              <p>
+                I’m a software engineer in Nepal. I build tools that protect
+                websites, help readers keep notes and bring news coverage
+                together.
+              </p>
+              <div class="actions">
+                <a class="primary" href="#products">Explore my work ↓</a
+                ><a href="https://github.com/mainali123">GitHub ↗</a>
+              </div>
+            </div>
+          </div>
+          <div class="scene" id="products">
+            <div>
+              <h2>Enigma</h2>
+              <p>
+                Every visit starts with a decision. Let a customer through,
+                challenge a suspicious request, or block a bot.
+              </p>
+              <p>
+                Try the verification widget. Watch the checkout request change
+                in the sample traffic log.
+              </p>
+              <a href="https://enigmasecurity.biz/">Explore Enigma ↗</a>
+            </div>
+          </div>
+          <div class="scene" id="pustakalaya">
+            <div>
+              <h2>Pustakalaya</h2>
+              <p>
+                Once you’re in, the software should get out of your way. I built
+                a library for books, papers and comics that remembers where you
+                stopped.
+              </p>
+              <p>Change the paper or type size. Tap a line to keep it.</p>
+              <a href="https://pustakalaya.biz/">Open Pustakalaya ↗</a>
+            </div>
+          </div>
+          <div class="scene" id="misinfonepal">
+            <div>
+              <h2>MisinfoNepal</h2>
+              <p>
+                A book gives you one author’s view. A news story can have
+                dozens. I group reports from Nepali publishers so you can
+                compare their coverage.
+              </p>
+              <p>Inside Nepal News, the Android app</p>
+              <div class="tabs" aria-label="Nepal News screenshots">
+                <button>Feed</button><button>Coverage</button
+                ><button>Filters</button>
+              </div>
+              <div class="actions">
+                <a href="https://misinfonepal.com/">Website ↗</a
+                ><a
+                  href="https://play.google.com/store/apps/details?id=com.misinfonepal"
+                  >Google Play ↗</a
+                >
+              </div>
+            </div>
           </div>
         </div>
       </div>
-      <section id="products">
-        <h2>Projects</h2>
-        <div class="work">
-          <a href="https://enigmasecurity.biz/"
-            ><strong>Enigma</strong
-            ><span>Bot verification for forms, logins and checkout.</span></a
-          >
-          <a href="https://pustakalaya.biz/"
-            ><strong>Pustakalaya</strong
-            ><span
-              >Read, annotate and organize books, papers and comics.</span
-            ></a
-          >
-          <a href="https://misinfonepal.com/"
-            ><strong>MisinfoNepal</strong
-            ><span
-              >Compare coverage from Nepali publishers on the web and in Nepal
-              News for Android.</span
-            ></a
-          >
-        </div>
-      </section>
       <section id="research" class="section">
         <div class="section-head">
           <div>
             <h2>Research</h2>
+            <p class="bridge">
+              Beyond the products, I study how Nepal’s cities grow and how the
+              language of its newspapers changes.
+            </p>
           </div>
           <a href="https://orcid.org/0009-0000-4712-1641">ORCID</a>
         </div>
