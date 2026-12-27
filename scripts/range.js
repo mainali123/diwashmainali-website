@@ -226,8 +226,8 @@ function start() {
       const dy =
         drag.y +
         (small ? 5 : 15) * (kick * 0.55 - pulse * (i === 1 ? 1.5 : 0.6));
-      s.ctx.canvas.style.translate = dx + "px " + dy + "px";
-      s.ctx.canvas.style.scale = 1 + pulse * (small ? 0.06 : 0.16);
+      s.ctx.canvas.style.translate = small ? "none" : dx + "px " + dy + "px";
+      s.ctx.canvas.style.scale = small ? 1 : 1 + pulse * 0.16;
       const model = models[i],
         [x, y, z] = base[i];
       model.rotation.set(
@@ -240,7 +240,7 @@ function start() {
         z + intro * 0.5 + kick * 0.19 + scroll * (i - 1) * 1.4,
       );
       model.scale.setScalar(
-        (i === 1 ? 0.94 : 1.01) + s.z * 0.07 - intro * 0.45,
+        (small ? pulse * 0.06 : 0) + (i === 1 ? 0.94 : 1.01) + s.z * 0.07 - intro * 0.45,
       );
       if (i === 1)
         fold.children.forEach((page, j) => {
