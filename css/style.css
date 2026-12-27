@@ -626,7 +626,7 @@ html {
   translate: 0 -50%;
 }
 .chapter.reader,
-.chapter.urban {
+.chapter.mobile-news {
   left: 54%;
 }
 .chapter :is(h1, h2) {
@@ -665,7 +665,7 @@ html {
 .begin span {
   font-size: 24px;
 }
-.chapter .boundary {
+.chapter .compare {
   display: block;
   margin-bottom: 14px;
   text-decoration: underline;
@@ -693,7 +693,7 @@ html {
 }
 .sculpture,
 .glyphs,
-.border-map {
+.phone {
   position: absolute;
   width: 56%;
   height: 69%;
@@ -711,17 +711,70 @@ html {
   text-shadow: 0 1px 5px white;
 }
 .glyphs,
-.border-map {
+.phone {
   opacity: 0;
 }
-.border-map {
+.phone {
   left: -4%;
   display: grid;
   align-items: center;
 }
-.stage[data-scene="3"].show-border .border-map {
-  opacity: 1;
+.screen {
+  width: min(22vw, 32svh);
+  height: min(40vw, 58svh);
+  margin: auto;
+  background: #fafaff;
+  border: 0.48em solid #101637;
+  border-radius: 2em;
+  box-shadow: 0 20px 45px #15225845;
+  padding: 2em 1em;
+  text-align: left;
+  font-size: min(1.38vw, 2svh);
+  transform: rotate(-6deg);
+  line-height: 1.25;
 }
+.screen strong {
+  display: block;
+  color: var(--blue);
+  font-size: 1.4em;
+}
+.screen small {
+  display: block;
+  margin: 1.5em 0 0.55em;
+  color: var(--muted);
+  font-size: 0.78em;
+}
+.route {
+  color: #fff;
+  background: #4157cc;
+  text-align: center;
+  margin-top: 1em;
+  padding: 1.5em 0;
+  border-radius: 0.45em;
+  white-space: nowrap;
+  font-size: 0.9em;
+}
+.second {
+  visibility: hidden;
+}
+.comparing .second {
+  visibility: visible;
+}
+@media (max-width: 760px) {
+  .screen {
+    font-size: min(3vw, 1.55svh);
+    width: 14em;
+    height: 24em;
+    padding: 1.3em 1em;
+  }
+  .screen small {
+    margin-top: 1em;
+  }
+  .route {
+    padding: 1em 0;
+  }
+}
+
 .paper {
   position: absolute;
   left: 50%;
@@ -808,7 +861,7 @@ html {
   }
   .chapter,
   .chapter.reader,
-  .chapter.urban,
+  .chapter.mobile-news,
   .chapter.end {
     inset: 7% 0 auto;
     width: 100%;
@@ -838,7 +891,7 @@ html {
     line-height: 1.41;
   }
   .chapter .begin,
-  .chapter .boundary {
+  .chapter .compare {
     margin: 6px auto;
   }
   .events,
@@ -858,7 +911,7 @@ html {
   }
   .sculpture,
   .glyphs,
-  .border-map,
+  .phone,
   .stage[data-scene="5"] .sculpture {
     inset: 46% 0 auto;
     width: 100%;
@@ -892,7 +945,7 @@ html {
   .steps button:after {
     width: 7px;
   }
-  .chapter.urban {
+  .chapter.mobile-news {
     top: 4%;
   }
 }
@@ -957,10 +1010,10 @@ html {
     margin: 7px auto;
     font-size: 13px;
   }
-  .chapter.urban {
+  .chapter.mobile-news {
     top: 4%;
   }
-  .chapter .boundary {
+  .chapter .compare {
     margin: 1px auto;
   }
   .chapter h2 {
@@ -978,4 +1031,8 @@ html {
   .slips div {
     transition: none;
   }
+}
+
+.slips small {
+  font-family: Nepali, serif;
 }

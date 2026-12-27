@@ -50,15 +50,6 @@ const poses = Array.from({ length: count }, (_, i) => {
     a = t * 2 * PI,
     side = i < 90 ? -1 : 1,
     q = (i % 90) / 90;
-  const col = i % 15,
-    row = Math.floor(i / 15),
-    x = col - 7,
-    z = row - 5.5;
-  const seed = Math.abs(sin(i * 45.72));
-  const high =
-    0.16 +
-    Math.exp(-(x * x + z * z) / 20) * (0.32 + seed ** 6 * 2.65) +
-    seed * 0.35;
   const sweep = 0.045 + 0.19 * q + 0.83 * q ** 8;
   // Position, rotation, dimensions, then colour along the cobalt-to-ice ramp.
   const shapes = [
@@ -99,16 +90,16 @@ const poses = Array.from({ length: count }, (_, i) => {
       0.48 + 0.47 * cos(5 * PI * t),
     ],
     [
-      x * 0.31,
-      high * 0.5 - 0.82,
-      z * 0.31,
+      (t - 0.5) * 2.15,
       0,
+      0.22 * sin(a),
       0,
-      0,
-      0.22,
-      high,
-      0.23,
-      0.2 + 0.72 * seed,
+      0.25 * sin(a),
+      -0.12,
+      0.017,
+      3.6,
+      0.28,
+      0.5 + 0.45 * cos(a),
     ],
   ];
   const tier = Math.floor(i / 60),
@@ -168,12 +159,12 @@ next.onclick = () => go(current + 1);
 const page = stage.querySelector(".paper"),
   glyphs = stage.querySelector(".glyphs");
 const narrow = matchMedia("(max-width:760px)");
-const boundary = stage.querySelector(".boundary");
-boundary.onclick = () => {
-  const show = boundary.getAttribute("aria-pressed") !== "true";
-  boundary.setAttribute("aria-pressed", show);
-  boundary.textContent = (show ? "Hide" : "Show") + " illustrative boundary";
-  stage.classList.toggle("show-border", show);
+const compare = stage.querySelector(".compare");
+compare.onclick = () => {
+  const show = compare.getAttribute("aria-pressed") !== "true";
+  compare.setAttribute("aria-pressed", show);
+  compare.textContent = show ? "Show one headline" : "Compare sample headlines";
+  stage.classList.toggle("comparing", show);
 };
 stage.querySelector(".begin").onclick = () => go(1);
 page
@@ -186,16 +177,16 @@ page
           b.getAttribute("aria-pressed") !== "true",
         )),
   );
-let eventYear = 0;
+let compareMode = 0;
 const events = stage.querySelectorAll(".events button");
 events.forEach(
   (b, i) =>
     (b.onclick = () => {
-      eventYear = i;
+      compareMode = i;
       events.forEach((item, j) => item.setAttribute("aria-pressed", j === i));
       stage.querySelector("#finding").textContent = i
-        ? "COVID-19 also surfaced in the archive. Changes in language captured the pandemic as it unfolded."
-        : "The 2015 earthquake left a detectable signal in the language of the archive.";
+        ? "Read the original reports side by side. Which details do they agree on, and which appear in only one account?"
+        : "Start with a phrase from a headline to find related coverage.";
       paint();
     }),
 );
@@ -203,9 +194,10 @@ const slips = document.createElement("div");
 slips.className = "slips";
 slips.setAttribute("aria-hidden", "true");
 stage.append(slips);
-for (const year of [2010, 2012, 2015, 2018, 2020, 2025]) {
+for (const topic of ["खेल", "समाज", "नगर", "शिक्षा", "नगर", "कला"]) {
   const sheet = document.createElement("div");
-  sheet.innerHTML = '<b lang="ne">समाचार</b><small>' + year + "</small><i></i>";
+  sheet.innerHTML =
+    '<b lang="ne">समाचार</b><small>' + topic + "</small><i></i>";
   slips.append(sheet);
 }
 const words = [
@@ -240,10 +232,10 @@ function paint() {
     );
     next.textContent = [
       reduce.matches ? "Next chapter →" : "Scroll to explore ↓",
-      "The archive ↓",
-      "The map ↓",
-      "The engineering ↓",
-      "Full circle ↓",
+      "MisinfoNepal ↓",
+      "Nepal News ↓",
+      "Enigma ↓",
+      "About me ↓",
       "Projects ↓",
     ][active];
   }
@@ -287,7 +279,7 @@ function paint() {
   slips.style.opacity = spread * (1 - collapse);
   Array.from(slips.children).forEach((el, i) => {
     const pos = i - 2.5,
-      focus = i === (eventYear ? 4 : 2);
+      focus = i === 2 || (compareMode && i === 4);
     const x = pos * host.clientWidth * 0.132 * spread * (1 - collapse);
     const y = sin(pos * 1.5) * host.clientWidth * 0.068 * spread;
     el.style.transform =
@@ -307,7 +299,7 @@ function paint() {
   glyphs.style.transform = "translateX(" + dx + "px)";
   glyphs.style.opacity = spread * (1 - ease((progress - 2.12) / 0.73));
   Array.from(glyphs.children).forEach((el, i) => {
-    const a = (i * PI) / 6 + spread * 0.55 + eventYear * 0.35;
+    const a = (i * PI) / 6 + spread * 0.55 + compareMode * 0.35;
     el.style.transform =
       "translate(-50%,-50%) translate(" +
       cos(a) * spread * host.clientWidth * 0.425 +
@@ -317,6 +309,8 @@ function paint() {
         Math.min(host.clientHeight * 0.41, host.clientWidth * 0.34) +
       "px)";
   });
+  stage.querySelector(".phone").style.opacity =
+    1 - ease((Math.abs(progress - 3) - 0.17) / 0.24);
   host.style.opacity =
     1 - 0.64 * ease(progress) * (1 - dissolve) - 0.34 * spread * (1 - collapse);
   camera.position.z =

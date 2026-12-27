@@ -40,86 +40,81 @@
           <div class="chapter opening">
             <h1>Diwash <br />Mainali</h1>
             <p>
-              I build software and study Nepal through the words people write
-              and the places they build.
+              I build tools for reading books, checking Nepali news and
+              protecting websites.
             </p>
-            <button class="begin">Follow one word <span>↓</span></button>
+            <button class="begin">Explore my projects <span>↓</span></button>
           </div>
           <div class="chapter reader">
-            <h2>Keep the word.</h2>
+            <h2>Pustakalaya</h2>
             <p>
-              When I mark a passage, I want to remember where I found it. I
-              built Pustakalaya to keep notes next to the text.
+              A good passage is easy to lose. I built a reading desk that keeps
+              highlights, vocabulary and citations beside the original text.
             </p>
             <p class="hint">Try highlighting a sentence on the page.</p>
             <a href="https://pustakalaya.biz/">Open Pustakalaya ↗</a>
           </div>
           <div class="chapter archive">
-            <h2>What changes in 15 years?</h2>
+            <h2>MisinfoNepal</h2>
             <p>
-              One page gives a word context. Across 109,704 Ekantipur articles,
-              Utsav Mainali and I could trace events through changes in
-              language.
+              When a claim appears in the news, I want to see who else covered
+              it. MisinfoNepal brings reports from Nepali outlets into one
+              searchable archive.
             </p>
             <div class="events">
-              <button aria-pressed="true">2015</button
-              ><button aria-pressed="false">2020</button>
+              <button aria-pressed="true">Search</button
+              ><button aria-pressed="false">Compare</button>
             </div>
             <p id="finding" aria-live="polite">
-              The 2015 earthquake left a detectable signal in the language of
-              the archive.
+              Start with a phrase from a headline to find related coverage.
             </p>
-            <a href="https://doi.org/10.21203/rs.3.rs-8630749/v1"
-              >Explore Ekantipur-15Y ↗</a
-            >
+            <a href="https://misinfonepal.com/">Search MisinfoNepal ↗</a>
           </div>
-          <div class="chapter urban">
-            <h2>Who gets to call it a city?</h2>
+          <div class="chapter mobile-news">
+            <h2>Nepal News</h2>
             <p>
-              In Nepal, the word “urban” has legal force. I compared the
-              official labels of all 753 local governments with 12.16 million
-              building footprints.
+              I brought MisinfoNepal to Android so readers can compare accounts
+              of the same story on their commute.
             </p>
-            <p>
-              <strong>About one in three</strong> legally rural units contained
-              a dense urban core.
-            </p>
-            <button class="boundary" aria-pressed="false">
-              Show illustrative boundary
+            <button class="compare" aria-pressed="false">
+              Compare sample headlines
             </button>
-            <a href="https://doi.org/10.21203/rs.3.rs-11463872/v1"
-              >Read Urban by Decree ↗</a
+            <a
+              href="https://play.google.com/store/apps/details?id=com.misinfonepal"
+              >Get Nepal News on Google Play ↗</a
             >
           </div>
           <div class="chapter systems">
-            <h2>Under the search box</h2>
+            <h2>Enigma</h2>
             <p>
-              Reading an archive starts with finding one article. Here’s how I
-              make Nepali news searchable in MisinfoNepal.
+              Running public sites means dealing with bots. I built a
+              self-hosted reverse proxy that checks requests before they reach
+              the site.
             </p>
             <ol>
-              <li><b>Prefect</b> runs the analysis pipeline.</li>
-              <li><b>Meilisearch</b> indexes the coverage.</li>
-              <li><b>Go</b> serves results to the app.</li>
+              <li>Inspect incoming traffic.</li>
+              <li>Challenge suspicious requests.</li>
+              <li>Review activity and manage blocklists.</li>
             </ol>
-            <a href="https://misinfonepal.com/">Search MisinfoNepal ↗</a>
+            <a href="https://enigmasecurity.biz/">Explore Enigma ↗</a>
           </div>
           <div class="chapter end">
-            <h2>Back to the page.</h2>
+            <h2>From reader to server</h2>
             <p>
-              “City” started as a word in a margin. It became a question I could
-              test against millions of buildings. That’s how my work as an
-              engineer and researcher fits together.
+              I build both ends of the experience, from the passage you
+              highlight to the infrastructure that delivers it.
             </p>
             <div class="profiles">
-              <a href="#products">Projects</a><a href="#research">Papers</a
-              ><a href="#datasets">Data</a
-              ><a href="https://github.com/mainali123">GitHub</a>
+              <a href="#products">All projects</a
+              ><a href="https://github.com/mainali123">GitHub</a
+              ><a href="https://www.linkedin.com/in/diwash-mainali/"
+                >LinkedIn</a
+              >
             </div>
           </div>
           <div class="paper" lang="en">
             <div class="folio">
-              Diwash Mainali <span>Field notes &nbsp; / &nbsp; 01</span>
+              Pustakalaya <span>Field notes &nbsp; / &nbsp; 01</span>
             </div>
             <div class="nepali" lang="ne">शहर</div>
             <div class="translation">city &nbsp; · &nbsp; noun</div>
@@ -145,21 +140,21 @@
             </svg>
           </div>
           <div class="glyphs" aria-hidden="true" lang="ne"></div>
-          <div class="border-map" aria-hidden="true">
-            <svg viewBox="0 0 400 300">
-              <path
-                d="M15 151 155 61 252 92 212 145 295 194 192 253Z"
-                fill="#ffba3520"
-                stroke="#eb8020"
-                stroke-width="3"
-                stroke-dasharray="8 5"
-              />
-            </svg>
+          <div class="phone" aria-hidden="true">
+            <div class="screen">
+              <strong>Nepal News</strong><small>Sample coverage</small
+              ><b>New city bus route opens on Monday</b>
+              <div class="route">● ── ● ── ● ── ●</div>
+              <div class="second">
+                <small>Another perspective</small
+                ><b>Commuters get a direct link to the city centre</b>
+              </div>
+            </div>
           </div>
           <div class="story-controls">
             <button id="next">Scroll to explore ↓</button>
             <div class="steps" aria-label="Story navigation"></div>
-            <a href="#products">Skip to projects ↓</a>
+            <a href="#products">Project links ↓</a>
           </div>
         </div>
       </div>
