@@ -28,7 +28,33 @@ let frame = 0,
   wall,
   floor,
   heading;
-let wake = 0;
+let wake = 0,
+  floating = false,
+  letters = [];
+window.addEventListener("gravity", () => {
+  if (reduced.matches) return;
+  floating = !floating;
+  if (floating && scrollY) {
+    scrollTo({ top: 0, behavior: "instant" });
+    measure();
+  }
+  bodies.forEach((b, i) => {
+    b.vx = Math.cos(i * 2) * 210;
+    b.vy = Math.sin(i * 2) * 210;
+  });
+  schedule();
+});
+slots.forEach((slot, i) => {
+  slot.onpointermove = (e) => {
+    const rect = slot.getBoundingClientRect();
+    bodies[i].pull = (e.clientX - rect.left - rect.width / 2) * 0.14;
+    schedule();
+  };
+  slot.onpointerleave = () => {
+    bodies[i].pull = 0;
+    schedule();
+  };
+});
 function schedule() {
   wake = performance.now();
   if (!frame) frame = requestAnimationFrame(tick);
@@ -45,6 +71,8 @@ const bodies = tiles.map((el, i) => {
     el.setPointerCapture(e.pointerId);
     start = [e.pageX, e.pageY, body.x, body.y];
     body.held = true;
+    body.time = e.timeStamp;
+    body.thrown = 0;
     el.style.zIndex = 9;
   };
   el.onpointermove = (e) => {
@@ -55,14 +83,18 @@ const bodies = tiles.map((el, i) => {
     if (!dragged) return;
     const x = start[2] + dx,
       y = start[3] + dy;
-    body.vx = clamp((x - body.x) * 30, -950, 950);
-    body.vy = clamp((y - body.y) * 30, -950, 950);
+    const rate = 1000 / Math.max(8, e.timeStamp - body.time);
+    body.time = e.timeStamp;
+    body.vx = clamp((x - body.x) * rate, -1600, 1600);
+    body.vy = clamp((y - body.y) * rate, -1600, 1600);
     body.x = x;
     body.y = y;
     schedule();
   };
   el.onlostpointercapture = () => {
     body.held = false;
+    if (performance.now() - body.time > 100) body.vx = body.vy = 0;
+    else if (dragged) body.thrown = performance.now() + 340;
     el.style.zIndex = "";
     schedule();
   };
@@ -76,6 +108,22 @@ const bodies = tiles.map((el, i) => {
 });
 function measure() {
   const rect = main.getBoundingClientRect();
+  letters = [];
+  const range = document.createRange();
+  for (const node of document.querySelector("h1").childNodes) {
+    if (node.nodeType !== 3) continue;
+    for (let i = 0; i < node.length; i++) {
+      if (!node.data[i].trim()) continue;
+      range.setStart(node, i);
+      range.setEnd(node, i + 1);
+      const r = range.getBoundingClientRect();
+      letters.push([
+        r.left + r.width / 2 - rect.left,
+        r.top + r.height / 2 - rect.top,
+        r.width * 0.43,
+      ]);
+    }
+  }
   width = rect.width;
   small = innerWidth <= 760;
   const intro = (heading = document.querySelector(".intro").offsetHeight);
@@ -181,6 +229,10 @@ function tick(now) {
     }
     b.landed = p;
     b.ty = y;
+    if (!small && !reduced.matches && b.pull) {
+      b.tx += b.pull * t;
+      b.ty -= 12 * t;
+    }
     b.angle = angle + Math.sin(p * Math.PI * 2) * 0.38;
     if (snap) {
       b.x = b.tx;
@@ -192,8 +244,30 @@ function tick(now) {
     const h = dt / 4;
     for (const b of bodies) {
       if (b.held) continue;
-      b.vx += ((b.tx - b.x) * 150 - 16 * b.vx) * h;
-      b.vy += ((b.ty - b.y) * 150 - 16 * b.vy) * h;
+      const free = floating && !progress;
+      if (free || now < b.thrown) {
+        const radius = b.size * 0.46;
+        const bottom = small ? Math.min(245, width * 0.46) : heading;
+        if (free) b.y = clamp(b.y, radius, bottom - radius);
+        if ((b.x <= radius && b.vx < 0) || (b.x >= width - radius && b.vx > 0))
+          b.vx *= -0.88;
+        if ((b.y <= radius && b.vy < 0) || (b.y >= bottom - radius && b.vy > 0))
+          b.vy *= -0.88;
+        for (const [x, y, r] of letters) {
+          const dx = b.x - x,
+            dy = b.y - y,
+            d = Math.hypot(dx, dy) || 1;
+          if (d >= r + radius) continue;
+          const k = Math.min(0, (b.vx * dx + b.vy * dy) / d);
+          b.vx -= (1.85 * k * dx) / d;
+          b.vy -= (1.85 * k * dy) / d;
+          b.x += (dx * (r + radius - d)) / d;
+          b.y += (dy * (r + radius - d)) / d;
+        }
+      } else {
+        b.vx += ((b.tx - b.x) * 150 - 16 * b.vx) * h;
+        b.vy += ((b.ty - b.y) * 150 - 16 * b.vy) * h;
+      }
       const before = b.y;
       b.x += b.vx * h;
       b.y += b.vy * h;
@@ -228,7 +302,11 @@ function tick(now) {
       tilt +
       "rad)";
     el.style.visibility = "visible";
-    if (!b.held && Math.hypot(b.vx, b.vy) > 1.5 && now - wake < 1250)
+    if (
+      !b.held &&
+      Math.hypot(b.vx, b.vy) > 1.5 &&
+      (now - wake < 1800 || (floating && !progress))
+    )
       moving = true;
     if (i < 3 && render && !gl.isContextLost()) {
       const turn =
@@ -282,7 +360,7 @@ function start() {
           c+=mix(dye,vec3(1.),.64)*softbox(r.y-.35*r.x-.62,.009)*1.05;
           c+=edgeTint*softbox(r.y-.23*r.x+.72,.025)*1.1;
           c+=vec3(.9,.85,1.)*softbox(r.x+.84,.002)*.74;
-          c+=rim*(edgeTint+.38);
+          c+=vec3(.28,.36,.5)*softbox(r.y+.16*sin(4.*r.x)+.15,.0015); c+=rim*(edgeTint+.38);
           c=c/(.93+.43*c);
           gl_FragColor=vec4(c,1.);
           #include <colorspace_fragment>

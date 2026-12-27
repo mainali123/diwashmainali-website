@@ -14,6 +14,9 @@
     <script defer src="scripts/contributions.js"></script>
     <script defer src="scripts/main.js"></script>
     <script type="module" src="scripts/range.js"></script>
+    <link rel="stylesheet" href="css/extras.css" />
+    <script defer src="scripts/studies.js"></script>
+    <script defer src="scripts/extras.js"></script>
   </head>
   <body id="top">
     <header>
@@ -31,6 +34,7 @@
         <a href="#products">Projects</a><a href="#research">Research</a
         ><a href="#datasets">Datasets</a><a href="#activity">Activity</a
         ><a href="library.html">Library</a>
+        <button id="menu" aria-label="Open commands">⌘ K</button>
       </nav>
     </header>
     <main>
@@ -168,6 +172,21 @@
               >
             </div>
           </article>
+          <article>
+            <div class="research-meta">
+              <span>Preprint · 2012–2025 corpus</span>
+            </div>
+            <div class="research-body">
+              <h3>Discursive Persistence After Institutional Rupture</h3>
+              <p>
+                How did Nepali newspapers write about monarchy and republicanism
+                between 2012 and 2025?
+              </p>
+              <a href="https://doi.org/10.5281/zenodo.22349875" class="doi-link"
+                >DOI 10.5281/zenodo.22349875</a
+              >
+            </div>
+          </article>
         </div>
       </section>
 
@@ -181,22 +200,17 @@
         <div class="releases">
           <article>
             <div class="card-top">
-              <span>Harvard Dataverse</span>
-              <span class="card-meta">Geospatial · 2026</span>
+              <span>Urban by Decree</span
+              ><span class="card-meta">Geospatial · 2026</span>
             </div>
-            <h3>
-              Nepal National Geospatial Dataset: Building Footprints, Roads,
-              POIs &amp; Boundaries
-            </h3>
+            <h3>Nepal building counts by 10 km cell</h3>
             <p>
-              National-scale geospatial layers for Nepal (Galli Maps, 2026)
-              covering building footprints, road networks, points of interest,
-              and administrative boundaries.
+              1,405 occupied cells from the study’s 1 km grid, grouped by cell
+              centre in UTM zone 45N. Coordinates mark the southwest corner in
+              metres.
             </p>
-            <a
-              class="doi-link"
-              href="https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/BTYAXK"
-              >DOI 10.7910/DVN/BTYAXK</a
+            <a class="doi-link" href="nepal-grid.csv" download
+              >Download CSV ↓</a
             >
           </article>
 
@@ -224,25 +238,6 @@
           <article>
             <div class="card-top">
               <span>Zenodo</span>
-              <span class="card-meta">Media · 2012–2025</span>
-            </div>
-            <h3>
-              Discursive Persistence After Institutional Rupture: Nepali News
-              Media
-            </h3>
-            <p>
-              Diachronic lexical analysis dataset tracking monarchy- and
-              republican-related attention across Nepali news media from 2012 to
-              2025.
-            </p>
-            <a class="doi-link" href="https://zenodo.org/records/22349875"
-              >DOI 10.5281/zenodo.22349874</a
-            >
-          </article>
-
-          <article>
-            <div class="card-top">
-              <span>Zenodo</span>
               <span class="card-meta">Corpus Metadata</span>
             </div>
             <h3>Ekantipur-15Y Metadata</h3>
@@ -263,8 +258,8 @@
             <h2>GitHub activity</h2>
           </div>
           <div class="contrib-pills">
-            <span><strong id="contrib-total">1,485</strong> contributions</span>
-            <span><strong id="contrib-repos">79</strong> repos</span>
+            <span><strong id="contrib-total">1,838</strong> contributions</span>
+            <span><strong id="contrib-repos">24</strong> public repos</span>
           </div>
         </div>
 
@@ -291,6 +286,12 @@
           </div>
         </div>
       </section>
+      <div id="repos"></div>
+      <section class="more">
+        <a href="now/">Now</a><a href="uses/">Uses</a><a href="lab/">Lab</a
+        ><a href="writing/">Writing</a>
+      </section>
+      <div class="play" aria-label="Physics playground"></div>
     </main>
 
     <footer class="site-footer">
